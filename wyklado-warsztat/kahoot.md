@@ -57,12 +57,12 @@ Czas: 20 s
 
 Czas: 20 s
 
-## 7. Dlaczego w CI używamy npm ci zamiast npm install?
+## 7. Dlaczego krok lint (Ruff) stoi w jobie przed testami?
 
-1. Aktualizuje paczki do najnowszych
-2. Nie wymaga Node.js
-3. Pomija testy
-4. Instaluje dokładnie wersje z package-lock.json ✅
+1. Testy nie działają bez lintera
+2. Ruff naprawia testy
+3. Kolejność kroków nie ma znaczenia
+4. Jest szybszy, więc błąd wychodzi wcześniej (fail fast) ✅
 
 Czas: 20 s
 

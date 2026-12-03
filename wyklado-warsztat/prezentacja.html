@@ -6,247 +6,426 @@
 <title>Ciągła Integracja z GitHub Actions</title>
 <style>
   :root {
-    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
-    --green: #3fb950; --red: #f85149; --blue: #58a6ff; --yellow: #d29922; --purple: #bc8cff;
+    --bg: #0b0f17; --panel: #131a26; --panel2: #1a2332; --line: #2a3546; --text: #e8eef6; --muted: #8d9bb0;
+    --blue: #2088ff; --sky: #79b8ff; --green: #3fb950; --red: #f85149; --yellow: #e3b341; --purple: #b392f0;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center;
-    padding: 6vh 8vw; }
-  .slide.active { display: flex; }
-  h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin: 0 0 .4em; line-height: 1.1; }
-  h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); margin: 0 0 .8em; }
-  p, li { font-size: clamp(1rem, 1.7vw, 1.45rem); line-height: 1.5; }
-  li { margin: .35em 0; }
+  html, body { margin: 0; height: 100%; background: #05080d; overflow: hidden;
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--text); }
+  .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  .deck { width: 1600px; height: 900px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; display: none; padding: 80px 110px; overflow: hidden;
+    background: radial-gradient(1200px 600px at 85% -10%, #2088ff22, transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, #3fb95014, transparent 60%), var(--bg); }
+  .slide.active { display: flex; flex-direction: column; }
+  .center { justify-content: center; }
+
+  h1 { font-size: 84px; line-height: 1.05; margin: 0; letter-spacing: -1.5px; }
+  h2 { font-size: 54px; margin: 0 0 40px; letter-spacing: -0.8px; }
+  h3 { font-size: 30px; margin: 0 0 10px; }
+  p { font-size: 28px; line-height: 1.5; margin: 0 0 18px; }
+  .lead { font-size: 34px; line-height: 1.45; }
   .muted { color: var(--muted); }
-  .kicker { color: var(--blue); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    font-size: clamp(.8rem, 1.2vw, 1rem); margin-bottom: 1em; }
-  code { font-family: Consolas, "Cascadia Code", monospace; background: var(--panel); padding: .1em .35em;
-    border-radius: 4px; font-size: .92em; }
-  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1em 1.3em;
-    font-size: clamp(.8rem, 1.25vw, 1.1rem); line-height: 1.45; overflow: auto; margin: 0; }
-  pre code { background: none; padding: 0; }
-  .k { color: var(--blue); } .s { color: #a5d6ff; } .c { color: var(--muted); font-style: italic; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: start; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1em 1.3em; }
-  .card h3 { margin: 0 0 .4em; font-size: clamp(1.05rem, 1.7vw, 1.4rem); }
-  .card p { margin: 0; font-size: clamp(.9rem, 1.4vw, 1.2rem); }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5vw; }
-  .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--yellow); }
-  .timeline { display: grid; grid-template-columns: 15fr 38fr 7fr; gap: 6px; margin: 1.5em 0 .6em; }
-  .timeline div { padding: .8em; border-radius: 6px; font-weight: 600; font-size: clamp(.85rem, 1.4vw, 1.15rem); }
-  table { border-collapse: collapse; width: 100%; font-size: clamp(.9rem, 1.5vw, 1.25rem); }
-  td, th { border-bottom: 1px solid var(--line); padding: .55em .6em; text-align: left; }
-  th { color: var(--muted); font-weight: 600; }
-  svg { width: 100%; height: auto; }
-  svg text { font-family: "Segoe UI", system-ui, sans-serif; fill: var(--text); }
-  .footer { position: fixed; bottom: 14px; left: 0; right: 0; display: flex; justify-content: space-between;
-    padding: 0 2vw; color: var(--muted); font-size: .85rem; pointer-events: none; }
-  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--green); transition: width .2s; }
-  .big { font-size: clamp(3rem, 9vw, 7rem); font-weight: 700; margin: 0; }
+  .kicker { display: inline-flex; align-items: center; gap: 12px; color: var(--sky); font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; font-size: 20px; margin-bottom: 22px; }
+  .kicker svg { width: 26px; height: 26px; }
+  b, strong { color: #fff; }
+  .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--yellow); } .acc { color: var(--sky); }
+
+  code { font-family: "Cascadia Code", Consolas, monospace; background: var(--panel2); border: 1px solid var(--line);
+    padding: 1px 8px; border-radius: 6px; font-size: 0.86em; }
+  pre { margin: 0; background: #0d1320; border: 1px solid var(--line); border-radius: 16px; padding: 26px 30px;
+    font-family: "Cascadia Code", Consolas, monospace; font-size: 22px; line-height: 1.5; color: #d6deeb; }
+  pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  .k { color: #7fdbca; } .s { color: #ecc48d; } .c { color: #637777; font-style: italic; }
+  .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue);
+    color: #fff; font: 700 17px "Segoe UI", sans-serif; vertical-align: middle; margin-left: 10px; }
+
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px 30px; }
+  .card p { font-size: 23px; margin: 0; color: #c4cfdd; }
+  .row { display: flex; gap: 28px; }
+  .grow { flex: 1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    font-size: 19px; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+  .icon { width: 1em; height: 1em; vertical-align: -0.12em; }
+  svg text { font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+
+  .badge-num { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px;
+    font-weight: 800; color: #fff; margin-bottom: 18px; }
+  .footer { position: absolute; left: 110px; right: 110px; bottom: 34px; display: flex; justify-content: space-between;
+    align-items: center; color: #5d6b80; font-size: 17px; }
+  .footer svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 8px; }
+  .progress { position: absolute; left: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--blue), var(--green)); }
+
+  aside.notes { display: none; }
+  .notes-panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: #000d;
+    border-top: 2px solid var(--blue); padding: 16px 24px; font-size: 18px; line-height: 1.5; display: none; z-index: 10; }
+  .notes-panel.show { display: block; }
+  .hint { position: fixed; right: 14px; top: 10px; color: #3d4a5c; font-size: 13px; }
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fastapi" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-githubactions" viewBox="0 0 24 24"><path fill="currentColor" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+    <symbol id="i-pytest" viewBox="0 0 24 24"><path fill="currentColor" d="M2.6152 0v.8867h3.8399V0zm5.0215 0v.8867h3.8418V0zm4.957 0v.8867h3.8418V0zm4.9356 0v.8867h3.8418V0zM2.4473 1.8945a.935.935 0 0 0-.9356.9356c0 .517.4185.9375.9356.9375h19.1054c.5171 0 .9356-.4204.9356-.9375a.935.935 0 0 0-.9356-.9356zm.168 2.8477V24H6.455V4.7422zm5.0214 0V20.543h3.8418V4.7422zm4.957 0V15.291h3.8497V4.7422zm4.9356 0v6.4941h3.8418V4.7422z"/></symbol>
+    <symbol id="i-python" viewBox="0 0 24 24"><path fill="currentColor" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+    <symbol id="i-react" viewBox="0 0 24 24"><path fill="currentColor" d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol>
+    <symbol id="i-ruff" viewBox="0 0 24 24"><path fill="currentColor" d="M3 0C1.338 0 0 1.338 0 3v18c0 1.662 1.338 3 3 3h18c1.662 0 3-1.338 3-3V3c0-1.662-1.338-3-3-3Zm4.2 7.2h8.641c.53 0 .959.43.959.959v3.266c0 .53-.43.959-.959.959h-.961v.768h1.92V16.8h-4.416v-2.88h-.768v2.88H7.2Zm3.648 3.648v.768h2.304v-.768z"/></symbol>
+    <symbol id="i-typescript" viewBox="0 0 24 24"><path fill="currentColor" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol>
+    <symbol id="i-vitest" viewBox="0 0 24 24"><path fill="currentColor" d="M11.545 23.3a.613.613 0 0 1-.895.197L.252 15.936A.61.61 0 0 1 0 15.439V6.325c0-.502.569-.792.975-.497l6.358 4.624c.594.433 1.432.25 1.793-.39L14.393.7a.62.62 0 0 1 .535-.314h8.455a.613.613 0 0 1 .537.916z"/></symbol>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8d9bb0"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2088ff"/>
+    </marker>
+  </defs>
+</svg>
 
-<!-- 1 -->
-<section class="slide">
-  <div class="kicker">Programowanie Zespołowe w JS · wykłado-warsztat</div>
-  <h1>Ciągła Integracja (CI)<br>z GitHub Actions</h1>
-  <p class="muted">Bramki jakości · workflow YAML · automatyzacja testów</p>
-</section>
+<div class="viewport"><div class="deck" id="deck">
 
-<!-- 2 -->
-<section class="slide">
-  <h2>Plan na 60 minut</h2>
-  <div class="timeline">
-    <div style="background:#1f6feb33;border:1px solid var(--blue)">15 min · teoria i demo</div>
-    <div style="background:#2386364d;border:1px solid var(--green)">38 min · zadanie praktyczne</div>
-    <div style="background:#9e6a033d;border:1px solid var(--yellow)">7 min · podsumowanie</div>
-  </div>
-  <p><b>Cel:</b> każdy wychodzi z własnym repozytorium, w którym <b>workflow blokuje regresję</b> na gałęzi <code>main</code>.</p>
-  <p class="muted">Dowód: scalony pull request, który był najpierw czerwony, a potem zielony.</p>
-</section>
-
-<!-- 3 -->
-<section class="slide">
-  <h2>Problem: „u mnie działa”</h2>
-  <div class="cols">
-    <ul>
-      <li>Każdy pracuje na swojej gałęzi przez tydzień.</li>
-      <li>W piątek wszyscy scalają do <code>main</code> naraz, czyli <b>merge hell</b>.</li>
-      <li>Testy ktoś „miał puścić”, ale nie puścił.</li>
-      <li>Błąd wychodzi na demo u klienta, a nie w minutę po commicie.</li>
-    </ul>
-    <div class="card">
-      <h3>Koszt błędu rośnie z czasem</h3>
-      <svg viewBox="0 0 400 220" role="img" aria-label="Koszt naprawy błędu rośnie z czasem wykrycia">
-        <line x1="40" y1="190" x2="390" y2="190" stroke="#30363d" stroke-width="2"/>
-        <line x1="40" y1="190" x2="40" y2="10" stroke="#30363d" stroke-width="2"/>
-        <rect x="60" y="170" width="60" height="20" fill="#3fb950"/>
-        <rect x="145" y="140" width="60" height="50" fill="#d29922"/>
-        <rect x="230" y="90" width="60" height="100" fill="#db6d28"/>
-        <rect x="315" y="20" width="60" height="170" fill="#f85149"/>
-        <text x="90" y="210" text-anchor="middle" font-size="13">commit</text>
-        <text x="175" y="210" text-anchor="middle" font-size="13">review</text>
-        <text x="260" y="210" text-anchor="middle" font-size="13">sprint</text>
-        <text x="345" y="210" text-anchor="middle" font-size="13">produkcja</text>
-      </svg>
+<!-- 1. Tytuł -->
+<section class="slide center">
+  <div class="kicker">Programowanie Zespołowe w Pythonie · wykłado-warsztat</div>
+  <div class="row" style="align-items:center;gap:60px">
+    <div class="grow">
+      <h1>Ciągła Integracja<br><span style="color:var(--sky)">z GitHub Actions</span></h1>
+      <p class="lead muted" style="margin-top:26px">Bramki jakości · workflow YAML · automatyczne testy</p>
+      <div class="row" style="gap:14px;margin-top:40px;flex-wrap:wrap">
+        <span class="chip"><svg class="icon" style="color:#3776ab"><use href="#i-python"/></svg>Python</span>
+        <span class="chip"><svg class="icon" style="color:#009688"><use href="#i-fastapi"/></svg>FastAPI</span>
+        <span class="chip"><svg class="icon" style="color:#0a9edc"><use href="#i-pytest"/></svg>pytest</span>
+        <span class="chip"><svg class="icon" style="color:#d7ff64"><use href="#i-ruff"/></svg>Ruff</span>
+        <span class="chip"><svg class="icon" style="color:#61dafb"><use href="#i-react"/></svg>React</span>
+        <span class="chip"><svg class="icon" style="color:#3178c6"><use href="#i-typescript"/></svg>TypeScript</span>
+        <span class="chip"><svg class="icon" style="color:#6e9f18"><use href="#i-vitest"/></svg>Vitest</span>
+      </div>
+    </div>
+    <div style="width:380px;height:380px;border-radius:90px;display:grid;place-items:center;
+      background:radial-gradient(circle at 30% 30%,#2088ff55,#2088ff10 70%);border:1px solid #2088ff55;box-shadow:0 0 120px #2088ff40">
+      <svg style="width:230px;height:230px;color:#2088ff"><use href="#i-githubactions"/></svg>
     </div>
   </div>
+  <aside class="notes">A · 30 s. Przedstawiamy się (4 osoby) i temat. Stack w repo: Python + FastAPI na backendzie, React + TypeScript na froncie. Narzędzia na chipach pojawią się w potoku.</aside>
 </section>
 
-<!-- 4 -->
-<section class="slide">
-  <h2>Czym jest Ciągła Integracja?</h2>
-  <p style="font-size:clamp(1.2rem,2.2vw,1.9rem)">Praktyka, w której członkowie zespołu <b>często</b> (co najmniej codziennie) integrują zmiany ze wspólną gałęzią,
-    a <b>każda zmiana jest automatycznie budowana i testowana</b>.</p>
-  <div class="grid3" style="margin-top:1.5em">
-    <div class="card"><h3>Często</h3><p>Małe zmiany, łatwe konflikty, szybki review.</p></div>
-    <div class="card"><h3>Automatycznie</h3><p>Maszyna sprawdza każdy push. Nikt nie musi pamiętać.</p></div>
-    <div class="card"><h3>Szybki feedback</h3><p>Wynik w minutach, gdy autor jeszcze pamięta, co zmienił.</p></div>
-  </div>
-  <p class="muted" style="margin-top:1.2em">CI ≠ CD. CD (Continuous Delivery/Deployment) to automatyczne wydawanie. Dziś zajmujemy się sprawdzaniem.</p>
-</section>
-
-<!-- 5 -->
-<section class="slide">
-  <h2>Bramki jakości (quality gates)</h2>
-  <p>Każda bramka to automatyczny warunek, który zmiana musi spełnić przed scaleniem.</p>
-  <svg viewBox="0 0 900 150" role="img" aria-label="Potok: commit, testy, typy, build, merge">
-    <g font-size="20" text-anchor="middle">
-      <rect x="10" y="45" width="140" height="60" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
-      <text x="80" y="82">push / PR</text>
-      <rect x="200" y="45" width="140" height="60" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
-      <text x="270" y="82">typy / lint</text>
-      <rect x="390" y="45" width="140" height="60" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
-      <text x="460" y="82">testy</text>
-      <rect x="580" y="45" width="140" height="60" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
-      <text x="650" y="82">build</text>
-      <rect x="770" y="45" width="120" height="60" rx="10" fill="#238636" stroke="#3fb950" stroke-width="2"/>
-      <text x="830" y="82">merge</text>
-    </g>
-    <g stroke="#8b949e" stroke-width="2" fill="none">
-      <path d="M150 75 H195"/><path d="M340 75 H385"/><path d="M530 75 H575"/><path d="M720 75 H765"/>
-    </g>
-    <text x="460" y="140" text-anchor="middle" font-size="17" fill="#f85149" style="fill:#f85149">jedna czerwona bramka = brak merge</text>
+<!-- 2. Plan -->
+<section class="slide center">
+  <h2>60 minut, jeden cel</h2>
+  <svg viewBox="0 0 1380 150" style="width:100%">
+    <rect x="0" y="20" width="345" height="90" rx="16" fill="#2088ff22" stroke="#2088ff" stroke-width="2"/>
+    <rect x="355" y="20" width="874" height="90" rx="16" fill="#3fb95022" stroke="#3fb950" stroke-width="2"/>
+    <rect x="1239" y="20" width="141" height="90" rx="16" fill="#e3b34122" stroke="#e3b341" stroke-width="2"/>
+    <text x="172" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">15 min</text>
+    <text x="172" y="92" text-anchor="middle" fill="#79b8ff" font-size="21">teoria + demo</text>
+    <text x="792" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">38 min</text>
+    <text x="792" y="92" text-anchor="middle" fill="#7ee787" font-size="21">Ty budujesz potok CI w swoim repo</text>
+    <text x="1309" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">7 min</text>
+    <text x="1309" y="92" text-anchor="middle" fill="#e3b341" font-size="21">quiz</text>
   </svg>
-  <ul>
-    <li><b>Fail fast:</b> najtańsze i najszybsze sprawdzenia idą pierwsze.</li>
-    <li><b>Deterministycznie:</b> ten sam kod daje ten sam wynik. Bez „u mnie przeszło”.</li>
-  </ul>
+  <div class="card" style="margin-top:40px;display:flex;align-items:center;gap:34px;border-color:#3fb95066">
+    <svg viewBox="0 0 24 24" style="width:90px;height:90px;flex:none"><circle cx="12" cy="12" r="11" fill="#3fb950"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <p class="lead" style="margin:0"><b>Wychodzisz z repozytorium, w którym błąd nie wejdzie do <code>main</code>.</b></p>
+      <p class="muted" style="margin:8px 0 0">Dowód: dwa scalone pull requesty, każdy najpierw czerwony, potem zielony.</p>
+    </div>
+  </div>
+  <aside class="notes">A · 30 s. Mówimy wprost, co uczestnik będzie miał na koniec. Teoria jest tylko po to, żeby zrobić zadanie.</aside>
 </section>
 
-<!-- 6 -->
+<!-- 3. Problem -->
 <section class="slide">
-  <h2>Anatomia GitHub Actions</h2>
-  <table>
-    <tr><th>Pojęcie</th><th>Co to jest</th><th>W pliku</th></tr>
-    <tr><td><b>Workflow</b></td><td>Cały zautomatyzowany proces, jeden plik YAML</td><td><code>.github/workflows/ci.yml</code></td></tr>
-    <tr><td><b>Event</b></td><td>Co uruchamia workflow</td><td><code>on: push, pull_request</code></td></tr>
-    <tr><td><b>Job</b></td><td>Zestaw kroków na jednej maszynie. Joby działają <b>równolegle</b></td><td><code>jobs: backend:</code></td></tr>
-    <tr><td><b>Runner</b></td><td>Świeża maszyna wirtualna od GitHuba</td><td><code>runs-on: ubuntu-latest</code></td></tr>
-    <tr><td><b>Step</b></td><td>Pojedyncza komenda albo akcja, wykonywana <b>po kolei</b></td><td><code>run:</code> / <code>uses:</code></td></tr>
-    <tr><td><b>Action</b></td><td>Gotowy, wielokrotnego użytku klocek</td><td><code>actions/checkout@v7</code></td></tr>
-  </table>
+  <h2>Problem: integracja raz w tygodniu</h2>
+  <div class="row" style="gap:50px;align-items:center">
+    <svg viewBox="0 0 860 470" style="width:800px;flex:none">
+      <text x="0" y="40" fill="#8d9bb0" font-size="20">main</text>
+      <line x1="70" y1="34" x2="830" y2="34" stroke="#8d9bb0" stroke-width="6" stroke-linecap="round"/>
+      <path d="M110 34 C160 34 160 130 220 130 L640 130 C700 130 700 34 740 34" stroke="#2088ff" stroke-width="6" fill="none"/>
+      <path d="M150 34 C200 34 200 230 260 230 L640 230 C700 230 710 34 740 34" stroke="#b392f0" stroke-width="6" fill="none"/>
+      <path d="M190 34 C240 34 240 330 300 330 L640 330 C700 330 720 34 740 34" stroke="#e3b341" stroke-width="6" fill="none"/>
+      <g fill="#0b0f17" stroke-width="5">
+        <circle cx="300" cy="130" r="11" stroke="#2088ff"/><circle cx="420" cy="130" r="11" stroke="#2088ff"/><circle cx="560" cy="130" r="11" stroke="#2088ff"/>
+        <circle cx="340" cy="230" r="11" stroke="#b392f0"/><circle cx="500" cy="230" r="11" stroke="#b392f0"/>
+        <circle cx="380" cy="330" r="11" stroke="#e3b341"/><circle cx="460" cy="330" r="11" stroke="#e3b341"/><circle cx="600" cy="330" r="11" stroke="#e3b341"/>
+      </g>
+      <text x="330" y="168" fill="#79b8ff" font-size="19">Ania · 5 dni</text>
+      <text x="370" y="268" fill="#b392f0" font-size="19">Bartek · 6 dni</text>
+      <text x="410" y="368" fill="#e3b341" font-size="19">Celina · 7 dni</text>
+      <path d="M740 34 l18 -24 l4 22 l26 -10 l-14 22 l26 8 l-26 8 l14 22 l-26 -10 l-4 22 l-18 -24 z" fill="#f85149"/>
+      <text x="430" y="420" text-anchor="middle" fill="#f85149" font-size="26" font-weight="700">piątek 17:00 · merge hell</text>
+      <text x="430" y="452" text-anchor="middle" fill="#8d9bb0" font-size="19">konflikty + czerwone testy na main</text>
+    </svg>
+    <div class="grow">
+      <div class="card" style="margin-bottom:22px"><h3>„U mnie działa”</h3><p>Każdy ma inne wersje, inne pliki, inne dane.</p></div>
+      <div class="card" style="margin-bottom:22px"><h3>„Miałem puścić testy”</h3><p>Ręczne sprawdzanie zawodzi, gdy jest presja.</p></div>
+      <div class="card"><h3>Późny feedback</h3><p>Błąd sprzed tygodnia naprawia się dłużej niż wczorajszy.</p></div>
+    </div>
+  </div>
+  <aside class="notes">A · 1,5 min. Pytanie do sali: kto miał konflikt przy scalaniu tuż przed oddaniem projektu? Długie gałęzie, jeden wielki merge, czerwone testy na main.</aside>
 </section>
 
-<!-- 7 -->
+<!-- 4. Czym jest CI -->
 <section class="slide">
-  <h2>Nasz workflow krok po kroku</h2>
-  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
-<pre><code><span class="k">name</span>: CI
-<span class="k">on</span>:
+  <h2>Ciągła Integracja (CI)</h2>
+  <div class="row" style="gap:70px;align-items:center">
+    <div class="grow">
+      <p class="lead">Członkowie zespołu <b>często</b> (co najmniej codziennie) scalają zmiany ze wspólną gałęzią.</p>
+      <p class="lead"><b>Każda zmiana jest automatycznie budowana i testowana.</b></p>
+      <p class="muted" style="margin-top:30px">CI ≠ CD. Continuous Delivery/Deployment to automatyczne wydawanie wersji. Dziś zajmujemy się weryfikacją każdej zmiany.</p>
+    </div>
+    <svg viewBox="0 0 520 520" style="width:520px;flex:none">
+      <circle cx="260" cy="260" r="185" fill="none" stroke="#2a3546" stroke-width="3" stroke-dasharray="6 10"/>
+      <path d="M 375 115 A 185 185 0 0 1 440 300" fill="none" stroke="#2088ff" stroke-width="4" marker-end="url(#arrowBlue)"/>
+      <path d="M 420 360 A 185 185 0 0 1 300 440" fill="none" stroke="#2088ff" stroke-width="4" marker-end="url(#arrowBlue)"/>
+      <path d="M 215 440 A 185 185 0 0 1 85 330" fill="none" stroke="#2088ff" stroke-width="4" marker-end="url(#arrowBlue)"/>
+      <path d="M 78 230 A 185 185 0 0 1 145 115" fill="none" stroke="#2088ff" stroke-width="4" marker-end="url(#arrowBlue)"/>
+      <path d="M 200 85 A 185 185 0 0 1 320 85" fill="none" stroke="#2088ff" stroke-width="4" marker-end="url(#arrowBlue)"/>
+      <g font-size="22" font-weight="600" text-anchor="middle" fill="#fff">
+        <rect x="200" y="50" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="260" y="83">commit</text>
+        <rect x="380" y="185" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="440" y="218">push</text>
+        <rect x="330" y="385" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="390" y="418">build</text>
+        <rect x="70" y="385" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="130" y="418">test</text>
+        <rect x="10" y="185" width="140" height="50" rx="25" fill="#131a26" stroke="#3fb950"/><text x="80" y="218" fill="#7ee787">feedback</text>
+      </g>
+      <text x="260" y="255" text-anchor="middle" fill="#fff" font-size="40" font-weight="800">minuty,</text>
+      <text x="260" y="300" text-anchor="middle" fill="#79b8ff" font-size="40" font-weight="800">nie dni</text>
+    </svg>
+  </div>
+  <aside class="notes">A · 1,5 min. Definicja (za Martinem Fowlerem). Kluczowe: często + automatycznie. Pętla zwrotna ma trwać minuty, gdy autor jeszcze pamięta, co zmienił.</aside>
+</section>
+
+<!-- 5. Bramki jakości -->
+<section class="slide">
+  <h2>Bramki jakości: od najtańszej</h2>
+  <svg viewBox="0 0 1380 230" style="width:100%">
+    <g font-size="24" font-weight="700" text-anchor="middle" fill="#fff">
+      <rect x="0" y="40" width="200" height="110" rx="20" fill="#131a26" stroke="#2088ff" stroke-width="3"/>
+      <text x="100" y="92">push / PR</text><text x="100" y="124" font-size="18" fill="#8d9bb0" font-weight="400">start</text>
+      <rect x="270" y="40" width="220" height="110" rx="20" fill="#131a26" stroke="#d7ff64" stroke-width="3"/>
+      <text x="380" y="92">lint</text><text x="380" y="124" font-size="18" fill="#d7ff64" font-weight="400">Ruff · ~1 min</text>
+      <rect x="560" y="40" width="220" height="110" rx="20" fill="#131a26" stroke="#3178c6" stroke-width="3"/>
+      <text x="670" y="92">typy</text><text x="670" y="124" font-size="18" fill="#79b8ff" font-weight="400">tsc · ~2 min</text>
+      <rect x="850" y="40" width="220" height="110" rx="20" fill="#131a26" stroke="#0a9edc" stroke-width="3"/>
+      <text x="960" y="92">testy</text><text x="960" y="124" font-size="18" fill="#79c0ff" font-weight="400">pytest / Vitest · ~10 min</text>
+      <rect x="1140" y="40" width="220" height="110" rx="20" fill="#238636" stroke="#3fb950" stroke-width="3"/>
+      <text x="1250" y="104">merge ✓</text>
+    </g>
+    <g stroke="#8d9bb0" stroke-width="4" marker-end="url(#arrow)">
+      <line x1="205" y1="95" x2="262" y2="95"/><line x1="495" y1="95" x2="552" y2="95"/>
+      <line x1="785" y1="95" x2="842" y2="95"/><line x1="1075" y1="95" x2="1132" y2="95"/>
+    </g>
+    <text x="690" y="210" text-anchor="middle" fill="#f85149" font-size="26" font-weight="600">jedna czerwona bramka = brak merge</text>
+  </svg>
+  <div class="grid3" style="margin-top:30px">
+    <div class="card"><h3 style="color:#d7ff64">Linter</h3><p>Nieużywane importy, martwe zmienne, literówki w nazwach. Kod, który działa, ale gnije.</p></div>
+    <div class="card"><h3 style="color:#79b8ff">Typy</h3><p>Zły typ argumentu, brakujące pole, <code>undefined</code> tam, gdzie miała być liczba.</p></div>
+    <div class="card"><h3 style="color:#79c0ff">Testy</h3><p>Zła logika: średnia dzielona przez liczbę przedmiotów zamiast sumy ECTS.</p></div>
+  </div>
+  <aside class="notes">A · 1,5 min. Bramka = automatyczny warunek merge. Kolejność fail fast: najtańsze pierwsze, żeby szybko dostać odpowiedź. Każda bramka łapie inną klasę błędów; w zadaniu dodacie i test, i linter.</aside>
+</section>
+
+<!-- 6. GitHub Actions -->
+<section class="slide">
+  <div class="row" style="gap:70px;align-items:center;height:100%">
+    <div style="width:420px;height:420px;flex:none;border-radius:100px;display:grid;place-items:center;
+      background:radial-gradient(circle at 30% 30%,#2088ff44,#2088ff08 70%);border:1px solid #2088ff44">
+      <svg style="width:250px;height:250px;color:#2088ff"><use href="#i-githubactions"/></svg>
+    </div>
+    <div class="grow">
+      <div class="kicker"><svg style="color:#fff"><use href="#i-github"/></svg>GitHub Actions</div>
+      <h2 style="margin-bottom:34px">Silnik CI wbudowany w GitHuba</h2>
+      <div class="card" style="margin-bottom:20px"><h3>Konfiguracja w repo</h3><p>Plik YAML w <code>.github/workflows/</code>, wersjonowany razem z kodem.</p></div>
+      <div class="card" style="margin-bottom:20px"><h3>Maszyny od GitHuba</h3><p>Każdy run dostaje świeżą maszynę wirtualną (Ubuntu, Windows, macOS).</p></div>
+      <div class="card"><h3>Gotowe klocki</h3><p>Tysiące akcji w Marketplace, np. <code>actions/setup-python</code>.</p></div>
+    </div>
+  </div>
+  <aside class="notes">A · 1 min. Alternatywy: GitLab CI, Jenkins, CircleCI. GitHub Actions wybieramy, bo kod już jest na GitHubie i nic nie trzeba stawiać. Repo publiczne: standardowe runnery bez limitu minut.</aside>
+</section>
+
+<!-- 7. Anatomia -->
+<section class="slide">
+  <h2>Anatomia: workflow → job → step</h2>
+  <svg viewBox="0 0 1380 600" style="width:100%">
+    <rect x="0" y="230" width="210" height="130" rx="20" fill="#131a26" stroke="#2088ff" stroke-width="3"/>
+    <text x="105" y="280" text-anchor="middle" fill="#79b8ff" font-size="20" font-weight="700">EVENT</text>
+    <text x="105" y="316" text-anchor="middle" fill="#fff" font-size="22">push</text>
+    <text x="105" y="344" text-anchor="middle" fill="#fff" font-size="22">pull_request</text>
+    <line x1="215" y1="295" x2="282" y2="295" stroke="#8d9bb0" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="290" y="0" width="1090" height="600" rx="26" fill="#2088ff0d" stroke="#2088ff" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="320" y="44" fill="#79b8ff" font-size="20" font-weight="700">WORKFLOW</text>
+    <text x="460" y="44" fill="#8d9bb0" font-size="20">.github/workflows/ci.yml</text>
+
+    <g>
+      <rect x="320" y="74" width="500" height="496" rx="20" fill="#131a26" stroke="#2a3546" stroke-width="2"/>
+      <text x="350" y="118" fill="#fff" font-size="26" font-weight="700">JOB backend</text>
+      <rect x="610" y="94" width="186" height="34" rx="17" fill="#1a2332" stroke="#2a3546"/>
+      <text x="703" y="117" text-anchor="middle" fill="#8d9bb0" font-size="17">ubuntu-latest</text>
+      <g font-size="21" fill="#d6deeb">
+        <rect x="350" y="150" width="440" height="60" rx="12" fill="#1a2332"/><text x="372" y="188">1 · actions/checkout</text>
+        <rect x="350" y="222" width="440" height="60" rx="12" fill="#1a2332"/><text x="372" y="260">2 · actions/setup-python</text>
+        <rect x="350" y="294" width="440" height="60" rx="12" fill="#1a2332"/><text x="372" y="332">3 · pip install -r requirements.txt</text>
+        <rect x="350" y="366" width="440" height="60" rx="12" fill="#1a2332" stroke="#d7ff64"/><text x="372" y="404">4 · ruff check .</text>
+        <rect x="350" y="438" width="440" height="60" rx="12" fill="#1a2332" stroke="#0a9edc"/><text x="372" y="476">5 · pytest</text>
+      </g>
+      <text x="570" y="545" text-anchor="middle" fill="#8d9bb0" font-size="19">steps: po kolei ↓</text>
+    </g>
+    <g>
+      <rect x="850" y="74" width="500" height="496" rx="20" fill="#131a26" stroke="#2a3546" stroke-width="2"/>
+      <text x="880" y="118" fill="#fff" font-size="26" font-weight="700">JOB frontend</text>
+      <rect x="1140" y="94" width="186" height="34" rx="17" fill="#1a2332" stroke="#2a3546"/>
+      <text x="1233" y="117" text-anchor="middle" fill="#8d9bb0" font-size="17">ubuntu-latest</text>
+      <g font-size="21" fill="#d6deeb">
+        <rect x="880" y="150" width="440" height="60" rx="12" fill="#1a2332"/><text x="902" y="188">1 · actions/checkout</text>
+        <rect x="880" y="222" width="440" height="60" rx="12" fill="#1a2332"/><text x="902" y="260">2 · actions/setup-node</text>
+        <rect x="880" y="294" width="440" height="60" rx="12" fill="#1a2332"/><text x="902" y="332">3 · npm ci</text>
+        <rect x="880" y="366" width="440" height="60" rx="12" fill="#1a2332" stroke="#3178c6"/><text x="902" y="404">4 · npm run typecheck</text>
+        <rect x="880" y="438" width="440" height="60" rx="12" fill="#1a2332" stroke="#6e9f18"/><text x="902" y="476">5 · npm test</text>
+      </g>
+      <text x="1100" y="545" text-anchor="middle" fill="#8d9bb0" font-size="19">steps: po kolei ↓</text>
+    </g>
+    <text x="835" y="300" text-anchor="middle" fill="#3fb950" font-size="18" font-weight="700" transform="rotate(-90 835 300)">RÓWNOLEGLE</text>
+  </svg>
+  <aside class="notes">A · 1,5 min. Event uruchamia workflow. Workflow ma joby: każdy na osobnej, czystej maszynie (runner), joby idą równolegle. W jobie kroki idą po kolei; pierwszy błąd zatrzymuje job. Krok to albo gotowa akcja (uses), albo komenda (run). Lewy job już jest w repo, prawy dopiszecie.</aside>
+</section>
+
+<!-- 8. YAML -->
+<section class="slide">
+  <h2 style="margin-bottom:30px">To samo w YAML</h2>
+  <div class="row" style="gap:50px;align-items:flex-start">
+<pre style="flex:none;width:760px;font-size:19px;line-height:1.42;padding:22px 28px"><code><span class="k">name</span>: CI
+<span class="k">on</span>:<span class="n">1</span>
   <span class="k">push</span>:
     <span class="k">branches</span>: [main]
   <span class="k">pull_request</span>:
 
 <span class="k">jobs</span>:
-  <span class="k">backend</span>:
-    <span class="k">runs-on</span>: ubuntu-latest
+  <span class="k">backend</span>:<span class="n">2</span>
+    <span class="k">runs-on</span>: ubuntu-latest<span class="n">3</span>
     <span class="k">defaults</span>:
       <span class="k">run</span>:
         <span class="k">working-directory</span>: backend
-    <span class="k">steps</span>:
+    <span class="k">steps</span>:<span class="n">4</span>
       - <span class="k">uses</span>: actions/checkout@v7
       - <span class="k">uses</span>: actions/setup-python@v7
         <span class="k">with</span>:
           <span class="k">python-version</span>: <span class="s">"3.12"</span>
-          <span class="k">cache</span>: pip
       - <span class="k">run</span>: pip install -r requirements.txt
-      - <span class="k">run</span>: pytest</code></pre>
-    <ol>
-      <li><b>Kiedy:</b> push do <code>main</code> i każdy pull request.</li>
-      <li><b>Gdzie:</b> czysty Ubuntu. Nic z Twojego laptopa.</li>
-      <li><b>Co:</b> pobierz kod, zainstaluj Pythona, zależności, odpal testy.</li>
-      <li>Kod wyjścia ≠ 0 w dowolnym kroku daje <span class="bad">❌ czerwony job</span>.</li>
-    </ol>
+      - <span class="k">run</span>: pytest<span class="n">5</span></code></pre>
+    <div class="grow" style="display:flex;flex-direction:column;gap:18px">
+      <div class="card"><p><span class="n" style="margin:0 12px 0 0">1</span><b>Kiedy:</b> push do <code>main</code> i każdy PR.</p></div>
+      <div class="card"><p><span class="n" style="margin:0 12px 0 0">2</span><b>Nazwa joba</b> = nazwa checka w PR.</p></div>
+      <div class="card"><p><span class="n" style="margin:0 12px 0 0">3</span><b>Gdzie:</b> czysty Ubuntu, nic z Twojego laptopa.</p></div>
+      <div class="card"><p><span class="n" style="margin:0 12px 0 0">4</span><b>uses</b> = gotowa akcja, <b>run</b> = komenda.</p></div>
+      <div class="card" style="border-color:#f8514988"><p><span class="n" style="margin:0 12px 0 0;background:var(--red)">5</span>Kod wyjścia ≠ 0 daje <b class="bad">czerwony job ✗</b>.</p></div>
+    </div>
   </div>
+  <aside class="notes">A · 1,5 min. To jest dokładnie plik z repo startowego. Zwróćcie uwagę na punkt 2: nazwa joba to nazwa checka, którą wpiszecie w rulesecie. Wcięcia w YAML to spacje.</aside>
 </section>
 
-<!-- 8 -->
+<!-- 9. Ruleset -->
 <section class="slide">
-  <h2>Sam workflow nie blokuje. Blokuje ruleset</h2>
-  <div class="cols">
-    <div>
-      <p>Bez reguły czerwony PR <b>nadal da się scalić</b>. CI tylko informuje.</p>
-      <p><b>Ruleset</b> na <code>main</code>:</p>
-      <ul>
-        <li>☑ Require a pull request before merging</li>
-        <li>☑ Require status checks to pass: <code>backend</code>, <code>frontend</code></li>
-      </ul>
-      <p class="muted">Nazwa checka = nazwa joba. Check musi wykonać się raz, zanim da się go wybrać.</p>
+  <h2>Sam workflow nie blokuje. Blokuje ruleset.</h2>
+  <div class="row" style="gap:60px;align-items:center">
+    <div class="grow">
+      <p class="lead">Bez reguły czerwony PR <b>nadal da się scalić</b>. CI tylko informuje.</p>
+      <div class="card" style="margin-top:26px">
+        <h3>Settings → Rules → Rulesets</h3>
+        <p style="margin-top:12px">☑ Require a pull request before merging</p>
+        <p>☑ Require status checks to pass: <code>backend</code> <code>frontend</code></p>
+      </div>
+      <p class="muted" style="margin-top:26px;font-size:23px">Check pojawi się na liście dopiero, gdy job wykona się co najmniej raz.</p>
     </div>
-    <svg viewBox="0 0 420 300" role="img" aria-label="PR z czerwonym checkiem jest zablokowany, z zielonym można scalić">
-      <rect x="10" y="20" width="400" height="120" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/>
-      <text x="30" y="55" font-size="18">PR #1 · Uprość liczenie średniej</text>
-      <text x="30" y="88" font-size="17" style="fill:#f85149">✗ backend: 4 failed</text>
-      <rect x="30" y="100" width="170" height="30" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="115" y="121" font-size="15" text-anchor="middle" style="fill:#8b949e">Merge zablokowany</text>
-      <rect x="10" y="165" width="400" height="120" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
-      <text x="30" y="200" font-size="18">PR #1 · po poprawce</text>
-      <text x="30" y="233" font-size="17" style="fill:#3fb950">✓ backend · ✓ frontend</text>
-      <rect x="30" y="245" width="170" height="30" rx="6" fill="#238636"/>
-      <text x="115" y="266" font-size="15" text-anchor="middle">Merge pull request</text>
+    <svg viewBox="0 0 600 560" style="width:600px;flex:none">
+      <rect x="0" y="0" width="600" height="250" rx="22" fill="#131a26" stroke="#f85149" stroke-width="3"/>
+      <text x="32" y="52" fill="#fff" font-size="26" font-weight="700">Uprość liczenie średniej #1</text>
+      <circle cx="44" cy="102" r="14" fill="#f85149"/><path d="M38 96 l12 12 M50 96 l-12 12" stroke="#fff" stroke-width="3"/>
+      <text x="72" y="110" fill="#ffa198" font-size="23">CI / backend — 4 failed</text>
+      <circle cx="44" cy="146" r="14" fill="#3fb950"/><path d="M37 146 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/>
+      <text x="72" y="154" fill="#7ee787" font-size="23">CI / frontend — passed</text>
+      <rect x="32" y="182" width="300" height="46" rx="10" fill="#1a2332" stroke="#2a3546"/>
+      <text x="182" y="213" text-anchor="middle" fill="#5d6b80" font-size="21">Merge zablokowany</text>
+
+      <text x="300" y="300" text-anchor="middle" fill="#8d9bb0" font-size="22">push poprawki ↓</text>
+
+      <rect x="0" y="320" width="600" height="240" rx="22" fill="#131a26" stroke="#3fb950" stroke-width="3"/>
+      <text x="32" y="372" fill="#fff" font-size="26" font-weight="700">Uprość liczenie średniej #1</text>
+      <circle cx="44" cy="420" r="14" fill="#3fb950"/><path d="M37 420 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/>
+      <text x="72" y="428" fill="#7ee787" font-size="23">All checks have passed</text>
+      <rect x="32" y="476" width="300" height="52" rx="10" fill="#238636"/>
+      <text x="182" y="510" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Merge pull request</text>
     </svg>
   </div>
+  <aside class="notes">A · 1 min. Najczęstsze nieporozumienie: dodaję workflow i myślę, że jestem chroniony. Nie. Dopiero ruleset z wymaganymi checkami blokuje przycisk Merge. Przechodzimy do demo, B przejmuje.</aside>
 </section>
 
-<!-- 9 -->
-<section class="slide">
-  <div class="kicker">Demo na żywo</div>
-  <h2>Czerwony PR, odczyt logu, poprawka, zielony PR</h2>
-  <ol>
-    <li>Pull request „Uprość liczenie średniej”: job <code>backend</code> jest <span class="bad">czerwony</span>, merge zablokowany.</li>
-    <li><b>Details</b>, potem log kroku <code>Run tests</code>: <code>assert 18.0 == 4.5</code>.</li>
-    <li>Diagnoza: dzielimy przez liczbę przedmiotów zamiast przez sumę ECTS.</li>
-    <li>Poprawka na tej samej gałęzi, push i CI rusza samo.</li>
-    <li><span class="ok">Zielono</span>, więc merge.</li>
-  </ol>
+<!-- 10. Demo -->
+<section class="slide center">
+  <div class="kicker">● Demo na żywo</div>
+  <h2>Od czerwonego do zielonego</h2>
+  <svg viewBox="0 0 1380 330" style="width:100%">
+    <g font-size="22" text-anchor="middle">
+      <rect x="0" y="20" width="300" height="230" rx="22" fill="#131a26" stroke="#f85149" stroke-width="3"/>
+      <circle cx="150" cy="90" r="38" fill="#f85149"/><path d="M134 74 l32 32 M166 74 l-32 32" stroke="#fff" stroke-width="6"/>
+      <text x="150" y="170" fill="#fff" font-weight="700" font-size="25">Czerwony PR</text>
+      <text x="150" y="204" fill="#8d9bb0">merge zablokowany</text>
+
+      <rect x="360" y="20" width="300" height="230" rx="22" fill="#131a26" stroke="#e3b341" stroke-width="3"/>
+      <text x="510" y="102" fill="#e3b341" font-family="Consolas, monospace" font-size="26">assert 18.0</text>
+      <text x="510" y="134" fill="#e3b341" font-family="Consolas, monospace" font-size="26">== 4.5</text>
+      <text x="510" y="190" fill="#fff" font-weight="700" font-size="25">Czytamy log</text>
+      <text x="510" y="222" fill="#8d9bb0">który test i dlaczego</text>
+
+      <rect x="720" y="20" width="300" height="230" rx="22" fill="#131a26" stroke="#2088ff" stroke-width="3"/>
+      <svg x="830" y="46" width="80" height="80" style="color:#2088ff"><use href="#i-githubactions"/></svg>
+      <text x="870" y="170" fill="#fff" font-weight="700" font-size="25">Push poprawki</text>
+      <text x="870" y="204" fill="#8d9bb0">CI rusza samo</text>
+
+      <rect x="1080" y="20" width="300" height="230" rx="22" fill="#131a26" stroke="#3fb950" stroke-width="3"/>
+      <circle cx="1230" cy="90" r="38" fill="#3fb950"/><path d="M1212 90 l12 12 l22 -24" stroke="#fff" stroke-width="6" fill="none"/>
+      <text x="1230" y="170" fill="#fff" font-weight="700" font-size="25">Zielono</text>
+      <text x="1230" y="204" fill="#8d9bb0">merge</text>
+    </g>
+    <g stroke="#8d9bb0" stroke-width="4" marker-end="url(#arrow)">
+      <line x1="305" y1="135" x2="352" y2="135"/><line x1="665" y1="135" x2="712" y2="135"/><line x1="1025" y1="135" x2="1072" y2="135"/>
+    </g>
+    <text x="690" y="310" text-anchor="middle" fill="#8d9bb0" font-size="22">Błąd: dzielimy przez liczbę przedmiotów (2) zamiast przez sumę ECTS (8)</text>
+  </svg>
+  <aside class="notes">B · 4 min. Scenariusz w notatkach prowadzących: PR #1 w ci-workshop-demo, Details przy backend, log Run tests, poprawka w przeglądarce na gałęzi bug/average, czekamy ~30 s, merge.</aside>
 </section>
 
-<!-- 10 -->
+<!-- 11. Zadanie -->
 <section class="slide">
   <div class="kicker">Zadanie praktyczne · 38 min</div>
-  <h2>Twoje repozytorium, Twój potok</h2>
-  <table>
-    <tr><th>Min.</th><th>Zadanie</th><th>Gotowe, gdy</th></tr>
-    <tr><td>0–12</td><td><b>1.</b> Dopisz job <code>frontend</code> w <code>ci.yml</code></td><td>oba joby ✅ w zakładce Actions</td></tr>
-    <tr><td>12–17</td><td><b>2.</b> Ruleset na <code>main</code> z checkami <code>backend</code> i <code>frontend</code></td><td>ruleset „Active”</td></tr>
-    <tr><td>17–30</td><td><b>3.</b> Celowy błąd, czerwony PR, poprawka, merge</td><td>scalony PR, najpierw ❌ potem ✅</td></tr>
-    <tr><td>30–38</td><td>Zadania dodatkowe: cache, macierz wersji, badge</td><td>wg README</td></tr>
-  </table>
-  <p>Instrukcja: <code>README.md</code> w Twoim repo · szablon: <code>github.com/Juhasen/ci-workshop-starter</code></p>
-  <p class="muted">Utknąłeś? Podnieś rękę, prowadzący podejdą.</p>
+  <h2>Twoje repo, Twój potok</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
+    <div class="card"><div class="badge-num" style="background:var(--blue)">1</div><h3>Job frontend</h3><p>Dopisz drugi job w <code>ci.yml</code>.</p><p class="acc" style="margin-top:14px">0–10 min</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--purple)">2</div><h3>Ruleset</h3><p>Chroń <code>main</code>: wymagane <code>backend</code> i <code>frontend</code>.</p><p class="acc" style="margin-top:14px">10–14 min</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--red)">3</div><h3>Czerwony PR</h3><p>Celowy błąd w średniej, odczyt logu, naprawa, merge.</p><p class="acc" style="margin-top:14px">14–26 min</p></div>
+    <div class="card"><div class="badge-num" style="background:#9fbf2a;color:#0b0f17">4</div><h3>Linter</h3><p>Krok <code>ruff check</code>, 2 błędy do naprawy, merge.</p><p class="acc" style="margin-top:14px">26–35 min</p></div>
+  </div>
+  <div class="card" style="margin-top:26px;display:flex;align-items:center;gap:28px">
+    <svg style="width:60px;height:60px;color:#fff;flex:none"><use href="#i-github"/></svg>
+    <div class="grow">
+      <p style="margin:0"><b>github.com/Juhasen/ci-workshop-starter</b> → instrukcja w <code>README.md</code></p>
+      <p class="muted" style="margin:6px 0 0;font-size:22px">Gotowe = 2 scalone PR (zadanie 3 i 4), każdy najpierw czerwony, potem zielony. 35–38 min: zadania dodatkowe.</p>
+    </div>
+  </div>
+  <aside class="notes">C · 1,5 min. Każdy pracuje w swoim repo z szablonu (zrobionym przed zajęciami). C ogłasza checkpointy na głos: 10, 14, 26, 35 minuta. Utknięcie = ręka w górę, podchodzimy.</aside>
 </section>
 
-<!-- 11 -->
+<!-- 12. Rozwiązanie -->
 <section class="slide">
   <div class="kicker">Podsumowanie</div>
-  <h2>Rozwiązanie wzorcowe: job <code>frontend</code></h2>
-  <div class="cols" style="grid-template-columns: 1.2fr 1fr">
-<pre><code>  <span class="k">frontend</span>:
+  <h2>Rozwiązanie wzorcowe</h2>
+  <div class="row" style="gap:40px;align-items:flex-start">
+<pre style="flex:none;width:780px;font-size:18px"><code>  <span class="k">frontend</span>:
     <span class="k">runs-on</span>: ubuntu-latest
     <span class="k">defaults</span>:
       <span class="k">run</span>:
@@ -261,54 +440,74 @@
       - <span class="k">run</span>: npm ci
       - <span class="k">run</span>: npm run typecheck
       - <span class="k">run</span>: npm test</code></pre>
-    <div>
-      <p><b>Poprawka błędu:</b></p>
-<pre><code><span class="k">return</span> round(total_points
-  / sum(ects <span class="k">for</span> _, ects <span class="k">in</span> courses), 2)</code></pre>
-      <p class="muted">Dlaczego <code>npm ci</code>, a nie <code>npm install</code>? Instaluje dokładnie wersje z <code>package-lock.json</code>, więc build jest powtarzalny.</p>
+    <div class="grow" style="display:flex;flex-direction:column;gap:20px">
+      <div class="card"><h3 class="bad">Zadanie 3 · logika</h3>
+<pre style="font-size:19px;padding:16px 20px;margin-top:8px"><code><span class="k">return</span> round(total_points
+  / sum(ects <span class="k">for</span> _, ects <span class="k">in</span> courses), 2)</code></pre></div>
+      <div class="card"><h3 style="color:#d7ff64">Zadanie 4 · lint</h3><p>Usuń <code>import os</code> (F401) i nieużywane <code>count</code> (F841).</p></div>
+      <div class="card"><p><b>Dlaczego <code>npm ci</code>?</b> Instaluje dokładnie wersje z <code>package-lock.json</code>, więc build jest powtarzalny.</p></div>
     </div>
   </div>
+  <aside class="notes">B · 2 min. Pokazujemy gałąź solution w repo demo. Pytanie do sali: kto ma oba PR scalone? D zbiera linki.</aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" style="align-items:center;text-align:center">
+<!-- 13. Kahoot -->
+<section class="slide center" style="align-items:center;text-align:center">
   <div class="kicker">Quiz kontrolny</div>
-  <p class="big">Kahoot!</p>
-  <p>8 pytań · <a href="https://kahoot.it" style="color:var(--blue)">kahoot.it</a> · PIN na ekranie</p>
+  <div style="font-size:150px;font-weight:900;letter-spacing:-4px;color:#fff">Kahoot!</div>
+  <p class="lead muted">8 pytań · wejdź na <b class="acc">kahoot.it</b> i wpisz PIN z ekranu</p>
+  <aside class="notes">A · 3 min. Pytania w kahoot.md. Po każdym pytaniu jedno zdanie komentarza do poprawnej odpowiedzi.</aside>
 </section>
 
-<!-- 13 -->
+<!-- 14. Sprint -->
 <section class="slide">
   <div class="kicker">Transfer do sprintu</div>
-  <h2>Jak wdrożyć CI w naszych projektach od jutra</h2>
+  <h2>CI w Waszym projekcie od jutra</h2>
   <div class="grid3">
-    <div class="card"><h3>Definition of Done</h3><p>Historyjka jest „done” dopiero, gdy PR ma zielone CI i jest scalony.</p></div>
-    <div class="card"><h3>Ruleset od dnia 1</h3><p>Na <code>main</code>: PR + wymagane checki. Nikt nie pushuje bezpośrednio.</p></div>
-    <div class="card"><h3>Czerwony main = stop</h3><p>Naprawa zepsutego <code>main</code> ma najwyższy priorytet w zespole.</p></div>
-    <div class="card"><h3>Review po zielonym</h3><p>Nie recenzujemy PR, którego CI jest czerwone. Szkoda czasu ludzi.</p></div>
-    <div class="card"><h3>Szybki potok</h3><p>Cel: poniżej 10 minut. Cache, równoległe joby, małe PR.</p></div>
-    <div class="card"><h3>Nowy bug = nowy test</h3><p>Każda naprawa dostaje test, który by ją złapał. Regresja nie wraca.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--green)">✓</div><h3>Definition of Done</h3><p>Historyjka jest „done”, gdy PR ma zielone CI i jest scalony.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--purple)">⛨</div><h3>Ruleset od dnia 1</h3><p>Na <code>main</code>: PR + wymagane checki. Zero pushy bezpośrednio.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--red)">!</div><h3>Czerwony main = stop</h3><p>Naprawa zepsutego <code>main</code> ma najwyższy priorytet w zespole.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--blue)">👁</div><h3>Review po zielonym</h3><p>Nie recenzujemy PR z czerwonym CI. Szkoda czasu ludzi.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--yellow);color:#0b0f17">⚡</div><h3>Potok &lt; 10 min</h3><p>Cache, równoległe joby, małe PR. Wolne CI ludzie omijają.</p></div>
+    <div class="card"><div class="badge-num" style="background:#0a9edc">+</div><h3>Nowy bug = nowy test</h3><p>Każda poprawka dostaje test, który by ją złapał.</p></div>
   </div>
+  <aside class="notes">C · 1,5 min. Konkretnie do wdrożenia w naszych sprintach. Zachęcamy, żeby każdy zespół dziś po zajęciach włączył ruleset na swoim repo projektowym.</aside>
 </section>
 
-<!-- 14 -->
-<section class="slide" style="align-items:center;text-align:center">
+<!-- 15. Koniec -->
+<section class="slide center" style="align-items:center;text-align:center">
+  <svg style="width:140px;height:140px;color:#2088ff;margin-bottom:30px"><use href="#i-githubactions"/></svg>
   <h1>Dziękujemy!</h1>
-  <p class="muted">Pytania?</p>
-  <p class="muted" style="font-size:1rem;margin-top:3em">Źródła: docs.github.com/actions · M. Fowler, „Continuous Integration” (martinfowler.com)</p>
+  <p class="lead muted" style="margin-top:20px">Pytania?</p>
+  <p class="muted" style="margin-top:60px;font-size:20px">docs.github.com/actions · martinfowler.com/articles/continuousIntegration.html · docs.astral.sh/ruff</p>
+  <aside class="notes">C · 30 s.</aside>
 </section>
 
-<div class="footer"><span>CI z GitHub Actions</span><span id="counter"></span></div>
+<div class="footer"><span><svg style="color:#2088ff"><use href="#i-githubactions"/></svg>Ciągła Integracja z GitHub Actions</span><span id="counter"></span></div>
+<div class="progress" id="progress"></div>
+</div></div>
+
+<div class="notes-panel" id="notes"></div>
+<div class="hint">← → slajdy · f pełny ekran · n notatki</div>
 
 <script>
+  const deck = document.getElementById("deck");
   const slides = [...document.querySelectorAll(".slide")];
-  let current = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const notes = document.getElementById("notes");
+  let current = 0;
+
+  function fit() {
+    const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+    deck.style.transform = `scale(${scale})`;
+  }
 
   function show(index) {
     current = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((s, i) => s.classList.toggle("active", i === current));
     document.getElementById("counter").textContent = `${current + 1} / ${slides.length}`;
     document.getElementById("progress").style.width = `${((current + 1) / slides.length) * 100}%`;
+    const aside = slides[current].querySelector("aside.notes");
+    notes.innerHTML = `<b>Slajd ${current + 1}.</b> ${aside ? aside.innerHTML : ""}`;
     history.replaceState(null, "", `#${current + 1}`);
   }
 
@@ -318,12 +517,15 @@
     if (e.key === "Home") show(0);
     if (e.key === "End") show(slides.length - 1);
     if (e.key === "f") document.documentElement.requestFullscreen?.();
+    if (e.key === "n") notes.classList.toggle("show");
   });
   document.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
+    if (e.target.closest("a, .notes-panel")) return;
     show(e.clientX > innerWidth / 2 ? current + 1 : current - 1);
   });
-  show(current);
+  addEventListener("resize", fit);
+  fit();
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
 </body>
 </html>
