@@ -4,20 +4,20 @@ Materiały:
 
 | Co | Gdzie |
 |---|---|
-| Prezentacja | `wyklado-warsztat/prezentacja.html`. Strzałki lub klik zmieniają slajd, `f` włącza pełny ekran, `#7` w adresie otwiera slajd 7 |
+| Prezentacja | `wyklado-warsztat/prezentacja.html`. Strzałki lub klik zmieniają slajd, `f` włącza pełny ekran, `n` pokazuje notatki prelegenta, `#7` w adresie otwiera slajd 7 |
 | Szablon dla uczestników (publiczny) | <https://github.com/Juhasen/ci-workshop-starter> |
 | Repo demo (prywatne) | <https://github.com/Juhasen/ci-workshop-demo> |
 | Czerwony PR do demo | <https://github.com/Juhasen/ci-workshop-demo/pull/1> |
-| Rozwiązanie wzorcowe | gałąź `solution` w repo demo |
+| Rozwiązanie wzorcowe | gałąź `solution` w repo demo (job `frontend`, krok `Lint`, poprawki) |
 | Kahoot | `wyklado-warsztat/kahoot.md` oraz `kahoot.xlsx` do importu |
 
 ## Role
 
 | Osoba | Teoria i demo (15 min) | Zadanie (38 min) | Podsumowanie (7 min) |
 |---|---|---|---|
-| **A** | Slajdy 1–8 | Facylitacja, stolik 1 | Kahoot (slajd 12) |
-| **B** | Demo, slajd 9 | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 11) |
-| **C** | Slajd 10 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, pomaga przy rulesetach | Slajd 13 (transfer do sprintu) |
+| **A** | Slajdy 1–9 | Facylitacja, stolik 1 | Kahoot (slajd 13) |
+| **B** | Demo, slajd 10 | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 12) |
+| **C** | Slajd 11 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, pomaga przy rulesetach | Slajd 14–15 (transfer do sprintu) |
 | **D** | Obsługuje laptop z demo, przełącza okna | Facylitacja, „lotny” do trudnych przypadków | Zbiera linki do PR, sprawdza artefakty |
 
 ## Harmonogram
@@ -25,19 +25,33 @@ Materiały:
 | Czas | Co | Kto |
 |---|---|---|
 | 0:00–0:01 | Slajd 1–2: temat, plan, cel | A |
-| 0:01–0:03 | Slajd 3: problem „u mnie działa” | A |
-| 0:03–0:05 | Slajd 4–5: CI i bramki jakości | A |
-| 0:05–0:08 | Slajd 6–7: anatomia GitHub Actions, nasz YAML | A |
-| 0:08–0:09 | Slajd 8: ruleset i wymagane checki | A |
-| 0:09–0:13 | Slajd 9: **demo na żywo** | B + D |
-| 0:13–0:15 | Slajd 10: zadanie i checkpointy | C |
-| 0:15–0:27 | Zadanie 1, job `frontend`. C ogłasza „12 min: przechodzimy do rulesetu” | wszyscy |
-| 0:27–0:32 | Zadanie 2, ruleset | wszyscy |
-| 0:32–0:45 | Zadanie 3, czerwony PR i naprawa | wszyscy |
-| 0:45–0:53 | Zadania dodatkowe. C: „za 8 min podsumowanie” | wszyscy |
-| 0:53–0:55 | Slajd 11: rozwiązanie wzorcowe | B |
-| 0:55–0:58 | Slajd 12: Kahoot | A |
-| 0:58–1:00 | Slajd 13–14: transfer do sprintu, podziękowanie | C |
+| 0:01–0:02:30 | Slajd 3: problem, integracja raz w tygodniu | A |
+| 0:02:30–0:05:30 | Slajd 4–5: CI i bramki jakości (lint, typy, testy) | A |
+| 0:05:30–0:08:30 | Slajd 6–8: GitHub Actions, anatomia, YAML | A |
+| 0:08:30–0:09:30 | Slajd 9: ruleset i wymagane checki | A |
+| 0:09:30–0:13:30 | Slajd 10: **demo na żywo** | B + D |
+| 0:13:30–0:15 | Slajd 11: zadanie i checkpointy | C |
+| 0:15–0:25 | Zadanie 1, job `frontend` | wszyscy |
+| 0:25–0:29 | Zadanie 2, ruleset. C ogłasza start o 0:25 | wszyscy |
+| 0:29–0:41 | Zadanie 3, czerwony PR i naprawa. C ogłasza start o 0:29 | wszyscy |
+| 0:41–0:50 | Zadanie 4, linter Ruff. C ogłasza start o 0:41 | wszyscy |
+| 0:50–0:53 | Zadania dodatkowe. C: „za 3 min podsumowanie” | wszyscy |
+| 0:53–0:55 | Slajd 12: rozwiązanie wzorcowe | B |
+| 0:55–0:58 | Slajd 13: Kahoot | A |
+| 0:58–1:00 | Slajd 14–15: transfer do sprintu, podziękowanie | C |
+
+### Czy 38 minut to nie za dużo?
+
+Szacunek dla przeciętnego uczestnika:
+
+- Zadanie 1: 6–10 min. Pisanie YAML i pierwszy run CI trwa około 1 min.
+- Zadanie 2: 3–4 min.
+- Zadanie 3: 8–12 min. Dwa runy CI, odczyt logu i poprawka.
+- Zadanie 4: 6–9 min. Gałąź, PR, dwa runy CI i dwie poprawki.
+
+Razem 23–35 min. Szybsze osoby mają zadania dodatkowe, więc nikt nie czeka bezczynnie.
+Gdy grupa jest wolna, C o 0:45 ogłasza: „kto nie zaczął Zadania 4, kończy na Zadaniu 3”.
+Zadanie 4 jest wtedy opcjonalne, a artefakt minimum to PR z Zadania 3.
 
 ## Scenariusz demo (B, 4 min)
 
@@ -88,11 +102,13 @@ Lokalna gałąź `demo-bug-average` w `ci-workshop-demo` zawiera commit z błęd
 | PR jest czerwony, a merge nadal możliwy | Ruleset w trybie „Evaluate”/„Disabled” albo repo prywatne | `Enforcement status: Active`, repo publiczne |
 | Uczestnik jest adminem i widzi „Bypass rules” | Ktoś dodał się do bypass list | Usuń go z **Bypass list** |
 | Brak zakładki Actions albo workflow się nie uruchamia | Repo powstało jako fork, nie z template'u | Utworzyć repo przez **Use this template** |
+| Krok `Lint` zgłasza błędy w `.venv` | Ktoś zacommitował `.venv` albo uruchamia ruff z katalogu głównego | `.venv` jest w `.gitignore`; krok ma działać w `backend` (`working-directory`) |
+| `ruff: command not found` w CI | Krok `Lint` dodany przed `pip install` | Krok `Lint` ma być po instalacji zależności |
 | Po dodaniu macierzy merge wisi na „Expected — waiting” | Checki zmieniły nazwę na `backend (3.12)` itd. | Zaktualizować nazwy checków w rulesecie |
 
 ## Weryfikacja artefaktów (D)
 
-Każdy uczestnik podaje link do scalonego PR. Sprawdzamy w PR:
+Każdy uczestnik podaje linki do scalonych PR z Zadania 3 i 4. Sprawdzamy w każdym PR:
 
 1. Zakładka **Commits**: min. 2 commity. Przy pierwszym czerwony ❌, przy ostatnim zielony ✅.
 2. W **Checks** widać oba joby: `backend` i `frontend`.
