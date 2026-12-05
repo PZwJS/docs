@@ -9,15 +9,15 @@ Materiały:
 | Repo demo (prywatne) | <https://github.com/Juhasen/ci-workshop-demo> |
 | Czerwony PR do demo | <https://github.com/Juhasen/ci-workshop-demo/pull/1> |
 | Rozwiązanie wzorcowe | gałąź `solution` w repo demo (job `frontend`, krok `Lint`, poprawki) |
-| Kahoot | `wyklado-warsztat/kahoot.md` oraz `kahoot.xlsx` do importu |
+| Quiz | slajdy 13–29, ściąga z pytaniami w `wyklado-warsztat/quiz.md` |
 
 ## Role
 
-| Osoba | Teoria i demo (15 min) | Zadanie (38 min) | Podsumowanie (7 min) |
+| Osoba | Teoria i demo (15 min) | Zadanie (36 min) | Podsumowanie (9 min) |
 |---|---|---|---|
-| **A** | Slajdy 1–9 | Facylitacja, stolik 1 | Kahoot (slajd 13) |
+| **A** | Slajdy 1–9 | Facylitacja, stolik 1 | Quiz (slajdy 13–29) |
 | **B** | Demo, slajd 10 | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 12) |
-| **C** | Slajd 11 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, pomaga przy rulesetach | Slajd 14–15 (transfer do sprintu) |
+| **C** | Slajd 11 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, pomaga przy rulesetach | Slajdy 30–31 (transfer do sprintu) |
 | **D** | Obsługuje laptop z demo, przełącza okna | Facylitacja, „lotny” do trudnych przypadków | Zbiera linki do PR, sprawdza artefakty |
 
 ## Harmonogram
@@ -35,12 +35,12 @@ Materiały:
 | 0:25–0:29 | Zadanie 2, ruleset. C ogłasza start o 0:25 | wszyscy |
 | 0:29–0:41 | Zadanie 3, czerwony PR i naprawa. C ogłasza start o 0:29 | wszyscy |
 | 0:41–0:50 | Zadanie 4, linter Ruff. C ogłasza start o 0:41 | wszyscy |
-| 0:50–0:53 | Zadania dodatkowe. C: „za 3 min podsumowanie” | wszyscy |
-| 0:53–0:55 | Slajd 12: rozwiązanie wzorcowe | B |
-| 0:55–0:58 | Slajd 13: Kahoot | A |
-| 0:58–1:00 | Slajd 14–15: transfer do sprintu, podziękowanie | C |
+| 0:50–0:51 | Zadania dodatkowe. C: „za minutę podsumowanie” | wszyscy |
+| 0:51–0:53 | Slajd 12: rozwiązanie wzorcowe | B |
+| 0:53–0:58 | Slajdy 13–29: quiz, 8 pytań, odpowiedzi ustnie | A |
+| 0:58–1:00 | Slajdy 30–31: transfer do sprintu, podziękowanie | C |
 
-### Czy 38 minut to nie za dużo?
+### Czy 36 minut to nie za dużo?
 
 Szacunek dla przeciętnego uczestnika:
 

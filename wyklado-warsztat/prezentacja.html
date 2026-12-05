@@ -60,6 +60,15 @@
   .footer svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 8px; }
   .progress { position: absolute; left: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--blue), var(--green)); }
 
+  .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .ans { display: flex; align-items: center; gap: 24px; min-height: 160px; font-size: 30px; line-height: 1.35; }
+  .ans .letter { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; flex: none;
+    font-size: 32px; font-weight: 800; color: #fff; }
+  .l0 { background: var(--blue); } .l1 { background: var(--purple); } .l2 { background: var(--yellow); color: #0b0f17 !important; } .l3 { background: #0a9edc; }
+  .ans.dim { opacity: 0.35; }
+  .ans.correct { border: 3px solid var(--green); box-shadow: 0 0 40px #3fb95040; }
+  .ans .tick { color: var(--green); font-size: 48px; font-weight: 800; }
+
   aside.notes { display: none; }
   .notes-panel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: #000d;
     border-top: 2px solid var(--blue); padding: 16px 24px; font-size: 18px; line-height: 1.5; display: none; z-index: 10; }
@@ -112,7 +121,7 @@
       <svg style="width:230px;height:230px;color:#2088ff"><use href="#i-githubactions"/></svg>
     </div>
   </div>
-  <aside class="notes">A · 30 s. Przedstawiamy się (4 osoby) i temat. Stack w repo: Python + FastAPI na backendzie, React + TypeScript na froncie. Narzędzia na chipach pojawią się w potoku.</aside>
+  <aside class="notes">A · 30 s. Przedstawiamy się (4 osoby) i temat. Stack w repo: Python + FastAPI na backendzie, React + TypeScript na froncie. Narzędzia na chipach pojawią się w workflow.</aside>
 </section>
 
 <!-- 2. Plan -->
@@ -120,14 +129,14 @@
   <h2>60 minut, jeden cel</h2>
   <svg viewBox="0 0 1380 150" style="width:100%">
     <rect x="0" y="20" width="345" height="90" rx="16" fill="#2088ff22" stroke="#2088ff" stroke-width="2"/>
-    <rect x="355" y="20" width="874" height="90" rx="16" fill="#3fb95022" stroke="#3fb950" stroke-width="2"/>
-    <rect x="1239" y="20" width="141" height="90" rx="16" fill="#e3b34122" stroke="#e3b341" stroke-width="2"/>
+    <rect x="355" y="20" width="818" height="90" rx="16" fill="#3fb95022" stroke="#3fb950" stroke-width="2"/>
+    <rect x="1183" y="20" width="197" height="90" rx="16" fill="#e3b34122" stroke="#e3b341" stroke-width="2"/>
     <text x="172" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">15 min</text>
     <text x="172" y="92" text-anchor="middle" fill="#79b8ff" font-size="21">teoria + demo</text>
-    <text x="792" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">38 min</text>
-    <text x="792" y="92" text-anchor="middle" fill="#7ee787" font-size="21">Ty budujesz potok CI w swoim repo</text>
-    <text x="1309" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">7 min</text>
-    <text x="1309" y="92" text-anchor="middle" fill="#e3b341" font-size="21">quiz</text>
+    <text x="764" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">36 min</text>
+    <text x="764" y="92" text-anchor="middle" fill="#7ee787" font-size="21">Ty budujesz workflow CI w swoim repo</text>
+    <text x="1281" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">9 min</text>
+    <text x="1281" y="92" text-anchor="middle" fill="#e3b341" font-size="21">quiz</text>
   </svg>
   <div class="card" style="margin-top:40px;display:flex;align-items:center;gap:34px;border-color:#3fb95066">
     <svg viewBox="0 0 24 24" style="width:90px;height:90px;flex:none"><circle cx="12" cy="12" r="11" fill="#3fb950"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -192,6 +201,13 @@
         <rect x="330" y="385" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="390" y="418">build</text>
         <rect x="70" y="385" width="120" height="50" rx="25" fill="#131a26" stroke="#2a3546"/><text x="130" y="418">test</text>
         <rect x="10" y="185" width="140" height="50" rx="25" fill="#131a26" stroke="#3fb950"/><text x="80" y="218" fill="#7ee787">feedback</text>
+      </g>
+      <g font-size="17" font-weight="700" text-anchor="middle" fill="#fff">
+        <circle cx="208" cy="52" r="15" fill="#2088ff"/><text x="208" y="58">1</text>
+        <circle cx="388" cy="187" r="15" fill="#2088ff"/><text x="388" y="193">2</text>
+        <circle cx="338" cy="387" r="15" fill="#2088ff"/><text x="338" y="393">3</text>
+        <circle cx="78" cy="387" r="15" fill="#2088ff"/><text x="78" y="393">4</text>
+        <circle cx="18" cy="187" r="15" fill="#2088ff"/><text x="18" y="193">5</text>
       </g>
       <text x="260" y="255" text-anchor="middle" fill="#fff" font-size="40" font-weight="800">minuty,</text>
       <text x="260" y="300" text-anchor="middle" fill="#79b8ff" font-size="40" font-weight="800">nie dni</text>
@@ -290,7 +306,7 @@
       </g>
       <text x="1100" y="545" text-anchor="middle" fill="#8d9bb0" font-size="19">steps: po kolei ↓</text>
     </g>
-    <text x="835" y="300" text-anchor="middle" fill="#3fb950" font-size="18" font-weight="700" transform="rotate(-90 835 300)">RÓWNOLEGLE</text>
+    <text x="835" y="300" text-anchor="middle" fill="#3fb950" font-size="18" font-weight="700" dominant-baseline="central" transform="rotate(-90 835 300)">RÓWNOLEGLE</text>
   </svg>
   <aside class="notes">A · 1,5 min. Event uruchamia workflow. Workflow ma joby: każdy na osobnej, czystej maszynie (runner), joby idą równolegle. W jobie kroki idą po kolei; pierwszy błąd zatrzymuje job. Krok to albo gotowa akcja (uses), albo komenda (run). Lewy job już jest w repo, prawy dopiszecie.</aside>
 </section>
@@ -340,6 +356,7 @@
         <p style="margin-top:12px">☑ Require a pull request before merging</p>
         <p>☑ Require status checks to pass: <code>backend</code> <code>frontend</code></p>
       </div>
+      <p class="warn" style="margin-top:20px;font-size:23px">Darmowe w repo publicznych. Repo prywatne: plan GitHub&nbsp;Team, $4&nbsp;/&nbsp;os.&nbsp;/&nbsp;mies.</p>
       <p class="muted" style="margin-top:26px;font-size:23px">Check pojawi się na liście dopiero, gdy job wykona się co najmniej raz.</p>
     </div>
     <svg viewBox="0 0 600 560" style="width:600px;flex:none">
@@ -362,7 +379,7 @@
       <text x="182" y="510" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Merge pull request</text>
     </svg>
   </div>
-  <aside class="notes">A · 1 min. Najczęstsze nieporozumienie: dodaję workflow i myślę, że jestem chroniony. Nie. Dopiero ruleset z wymaganymi checkami blokuje przycisk Merge. Przechodzimy do demo, B przejmuje.</aside>
+  <aside class="notes">A · 1 min. Najczęstsze nieporozumienie: dodaję workflow i myślę, że jestem chroniony. Nie. Dopiero ruleset z wymaganymi checkami blokuje przycisk Merge. Repo z szablonu jest publiczne, więc w zadaniu działa za darmo. Przechodzimy do demo, B przejmuje.</aside>
 </section>
 
 <!-- 10. Demo -->
@@ -402,8 +419,8 @@
 
 <!-- 11. Zadanie -->
 <section class="slide">
-  <div class="kicker">Zadanie praktyczne · 38 min</div>
-  <h2>Twoje repo, Twój potok</h2>
+  <div class="kicker">Zadanie praktyczne · 36 min</div>
+  <h2>Twoje repo, Twój workflow</h2>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px">
     <div class="card"><div class="badge-num" style="background:var(--blue)">1</div><h3>Job frontend</h3><p>Dopisz drugi job w <code>ci.yml</code>.</p><p class="acc" style="margin-top:14px">0–10 min</p></div>
     <div class="card"><div class="badge-num" style="background:var(--purple)">2</div><h3>Ruleset</h3><p>Chroń <code>main</code>: wymagane <code>backend</code> i <code>frontend</code>.</p><p class="acc" style="margin-top:14px">10–14 min</p></div>
@@ -414,7 +431,7 @@
     <svg style="width:60px;height:60px;color:#fff;flex:none"><use href="#i-github"/></svg>
     <div class="grow">
       <p style="margin:0"><b>github.com/Juhasen/ci-workshop-starter</b> → instrukcja w <code>README.md</code></p>
-      <p class="muted" style="margin:6px 0 0;font-size:22px">Gotowe = 2 scalone PR (zadanie 3 i 4), każdy najpierw czerwony, potem zielony. 35–38 min: zadania dodatkowe.</p>
+      <p class="muted" style="margin:6px 0 0;font-size:22px">Gotowe = 2 scalone PR (zadanie 3 i 4), każdy najpierw czerwony, potem zielony. 35–36 min: zadania dodatkowe.</p>
     </div>
   </div>
   <aside class="notes">C · 1,5 min. Każdy pracuje w swoim repo z szablonu (zrobionym przed zajęciami). C ogłasza checkpointy na głos: 10, 14, 26, 35 minuta. Utknięcie = ręka w górę, podchodzimy.</aside>
@@ -451,12 +468,220 @@
   <aside class="notes">B · 2 min. Pokazujemy gałąź solution w repo demo. Pytanie do sali: kto ma oba PR scalone? D zbiera linki.</aside>
 </section>
 
-<!-- 13. Kahoot -->
+<!-- 13. Quiz -->
 <section class="slide center" style="align-items:center;text-align:center">
   <div class="kicker">Quiz kontrolny</div>
-  <div style="font-size:150px;font-weight:900;letter-spacing:-4px;color:#fff">Kahoot!</div>
-  <p class="lead muted">8 pytań · wejdź na <b class="acc">kahoot.it</b> i wpisz PIN z ekranu</p>
-  <aside class="notes">A · 3 min. Pytania w kahoot.md. Po każdym pytaniu jedno zdanie komentarza do poprawnej odpowiedzi.</aside>
+  <div style="font-size:150px;font-weight:900;letter-spacing:-4px;color:#fff">Quiz</div>
+  <p class="lead muted">8 pytań · zgłaszamy się albo losujemy</p>
+  <aside class="notes">A · 5 min. Na każde pytanie dwa slajdy: pytanie, potem poprawna odpowiedź. Komentarz do odpowiedzi jest w notatkach slajdu z odpowiedzią.</aside>
+</section>
+
+<!-- 13.1a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 1 / 8</div>
+  <h2>Czym jest Ciągła Integracja (CI)?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Automatyczne wdrażanie na produkcję</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Częste scalanie zmian, każda automatycznie budowana i testowana</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Code review przez dwie osoby</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Jedno duże scalenie na koniec sprintu</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.1b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 1 / 8 · odpowiedź</div>
+  <h2>Czym jest Ciągła Integracja (CI)?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Automatyczne wdrażanie na produkcję</span></div>
+    <div class="card ans correct"><span class="letter l1">B</span><span class="grow">Częste scalanie zmian, każda automatycznie budowana i testowana</span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Code review przez dwie osoby</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Jedno duże scalenie na koniec sprintu</span></div>
+  </div>
+  <aside class="notes">A. CI to często + automatycznie. Automatyczne wdrażanie to już CD.</aside>
+</section>
+
+<!-- 13.2a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 2 / 8</div>
+  <h2>W jakim katalogu GitHub szuka plików workflow?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow"><code>.github/workflows/</code></span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow"><code>.actions/</code></span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow"><code>workflows/</code> w katalogu głównym</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow"><code>.ci/github/</code></span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.2b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 2 / 8 · odpowiedź</div>
+  <h2>W jakim katalogu GitHub szuka plików workflow?</h2>
+  <div class="quiz-grid">
+    <div class="card ans correct"><span class="letter l0">A</span><span class="grow"><code>.github/workflows/</code></span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow"><code>.actions/</code></span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow"><code>workflows/</code> w katalogu głównym</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow"><code>.ci/github/</code></span></div>
+  </div>
+  <aside class="notes">A. Tylko <code>.github/workflows/</code>. Plik YAML w innym miejscu GitHub po prostu ignoruje.</aside>
+</section>
+
+<!-- 13.3a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 3 / 8</div>
+  <h2>Kiedy uruchamia się nasz workflow CI?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Tylko po kliknięciu „Run”</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Raz dziennie o północy</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Tylko przy tworzeniu tagu</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Przy pushu do <code>main</code> i przy każdym pull requeście</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.3b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 3 / 8 · odpowiedź</div>
+  <h2>Kiedy uruchamia się nasz workflow CI?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Tylko po kliknięciu „Run”</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Raz dziennie o północy</span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Tylko przy tworzeniu tagu</span></div>
+    <div class="card ans correct"><span class="letter l3">D</span><span class="grow">Przy pushu do <code>main</code> i przy każdym pull requeście</span><span class="tick">✓</span></div>
+  </div>
+  <aside class="notes">A. Sekcja <code>on:</code> ma <code>push</code> na <code>main</code> i <code>pull_request</code>. Dlatego każdy push do gałęzi z PR uruchamia CI od nowa.</aside>
+</section>
+
+<!-- 13.4a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 4 / 8</div>
+  <h2>Kiedy step kończy job na czerwono?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Gdy wypisze ostrzeżenie</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Gdy trwa dłużej niż minutę</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Gdy komenda zwróci kod wyjścia różny od 0</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Nigdy, step tylko loguje</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.4b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 4 / 8 · odpowiedź</div>
+  <h2>Kiedy step kończy job na czerwono?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Gdy wypisze ostrzeżenie</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Gdy trwa dłużej niż minutę</span></div>
+    <div class="card ans correct"><span class="letter l2">C</span><span class="grow">Gdy komenda zwróci kod wyjścia różny od 0</span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Nigdy, step tylko loguje</span></div>
+  </div>
+  <aside class="notes">A. Kod wyjścia różny od 0 zatrzymuje step i cały job. Kolejne kroki się nie wykonują.</aside>
+</section>
+
+<!-- 13.5a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 5 / 8</div>
+  <h2>Po co <code>actions/checkout</code> jako pierwszy krok joba?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Żeby zrobić commit wyników</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Runner startuje bez kodu repozytorium</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Żeby utworzyć nową gałąź</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Żeby wyczyścić cache</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.5b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 5 / 8 · odpowiedź</div>
+  <h2>Po co <code>actions/checkout</code> jako pierwszy krok joba?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Żeby zrobić commit wyników</span></div>
+    <div class="card ans correct"><span class="letter l1">B</span><span class="grow">Runner startuje bez kodu repozytorium</span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Żeby utworzyć nową gałąź</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Żeby wyczyścić cache</span></div>
+  </div>
+  <aside class="notes">A. Każdy job dostaje świeżą maszynę bez naszego kodu. Checkout go pobiera.</aside>
+</section>
+
+<!-- 13.6a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 6 / 8</div>
+  <h2>Co sprawia, że czerwonego PR nie da się scalić?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Ruleset z wymaganymi status checkami</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Sam plik <code>ci.yml</code></span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Plik <code>README.md</code></span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Plik <code>.gitignore</code></span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.6b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 6 / 8 · odpowiedź</div>
+  <h2>Co sprawia, że czerwonego PR nie da się scalić?</h2>
+  <div class="quiz-grid">
+    <div class="card ans correct"><span class="letter l0">A</span><span class="grow">Ruleset z wymaganymi status checkami</span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Sam plik <code>ci.yml</code></span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Plik <code>README.md</code></span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Plik <code>.gitignore</code></span></div>
+  </div>
+  <aside class="notes">A. Sam workflow tylko informuje. Merge blokuje ruleset: darmowy w repo publicznych, w prywatnych wymaga planu Team.</aside>
+</section>
+
+<!-- 13.7a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 7 / 8</div>
+  <h2>Dlaczego krok lint (Ruff) stoi w jobie przed testami?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Testy nie działają bez lintera</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Ruff naprawia testy</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Kolejność kroków nie ma znaczenia</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Jest szybszy, więc błąd wychodzi wcześniej (fail fast)</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.7b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 7 / 8 · odpowiedź</div>
+  <h2>Dlaczego krok lint (Ruff) stoi w jobie przed testami?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Testy nie działają bez lintera</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Ruff naprawia testy</span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Kolejność kroków nie ma znaczenia</span></div>
+    <div class="card ans correct"><span class="letter l3">D</span><span class="grow">Jest szybszy, więc błąd wychodzi wcześniej (fail fast)</span><span class="tick">✓</span></div>
+  </div>
+  <aside class="notes">A. Fail fast: najtańsza bramka idzie pierwsza, żeby szybko dostać odpowiedź.</aside>
+</section>
+
+<!-- 13.8a. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 8 / 8</div>
+  <h2>Po dodaniu macierzy wersji merge wisi na „Expected — waiting”. Dlaczego?</h2>
+  <div class="quiz-grid">
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Awaria GitHuba</span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Brak testów w repozytorium</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Zmieniły się nazwy checków, np. <code>backend (3.12)</code></span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow">Za stara wersja Node</span></div>
+  </div>
+  <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
+</section>
+
+<!-- 13.8b. Quiz -->
+<section class="slide">
+  <div class="kicker">Quiz · pytanie 8 / 8 · odpowiedź</div>
+  <h2>Po dodaniu macierzy wersji merge wisi na „Expected — waiting”. Dlaczego?</h2>
+  <div class="quiz-grid">
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Awaria GitHuba</span></div>
+    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Brak testów w repozytorium</span></div>
+    <div class="card ans correct"><span class="letter l2">C</span><span class="grow">Zmieniły się nazwy checków, np. <code>backend (3.12)</code></span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Za stara wersja Node</span></div>
+  </div>
+  <aside class="notes">A. Macierz zmienia nazwy checków na <code>backend (3.10)</code>, <code>backend (3.12)</code> itd. Trzeba je poprawić w rulesecie.</aside>
 </section>
 
 <!-- 14. Sprint -->
@@ -465,13 +690,13 @@
   <h2>CI w Waszym projekcie od jutra</h2>
   <div class="grid3">
     <div class="card"><div class="badge-num" style="background:var(--green)">✓</div><h3>Definition of Done</h3><p>Historyjka jest „done”, gdy PR ma zielone CI i jest scalony.</p></div>
-    <div class="card"><div class="badge-num" style="background:var(--purple)">⛨</div><h3>Ruleset od dnia 1</h3><p>Na <code>main</code>: PR + wymagane checki. Zero pushy bezpośrednio.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--purple)">⛨</div><h3>Ruleset od dnia 1</h3><p>Repo publiczne albo Team. Bez tego: umowa w zespole, PR + zielone CI przed merge.</p></div>
     <div class="card"><div class="badge-num" style="background:var(--red)">!</div><h3>Czerwony main = stop</h3><p>Naprawa zepsutego <code>main</code> ma najwyższy priorytet w zespole.</p></div>
     <div class="card"><div class="badge-num" style="background:var(--blue)">👁</div><h3>Review po zielonym</h3><p>Nie recenzujemy PR z czerwonym CI. Szkoda czasu ludzi.</p></div>
-    <div class="card"><div class="badge-num" style="background:var(--yellow);color:#0b0f17">⚡</div><h3>Potok &lt; 10 min</h3><p>Cache, równoległe joby, małe PR. Wolne CI ludzie omijają.</p></div>
+    <div class="card"><div class="badge-num" style="background:var(--yellow);color:#0b0f17">⚡</div><h3>Workflow &lt; 10 min</h3><p>Cache, równoległe joby, małe PR. Wolne CI ludzie omijają.</p></div>
     <div class="card"><div class="badge-num" style="background:#0a9edc">+</div><h3>Nowy bug = nowy test</h3><p>Każda poprawka dostaje test, który by ją złapał.</p></div>
   </div>
-  <aside class="notes">C · 1,5 min. Konkretnie do wdrożenia w naszych sprintach. Zachęcamy, żeby każdy zespół dziś po zajęciach włączył ruleset na swoim repo projektowym.</aside>
+  <aside class="notes">C · 1,5 min. Konkretnie do wdrożenia w naszych sprintach. Zachęcamy, żeby każdy zespół dziś po zajęciach włączył ruleset na swoim repo projektowym (publiczne albo plan Team).</aside>
 </section>
 
 <!-- 15. Koniec -->
