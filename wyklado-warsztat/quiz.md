@@ -1,6 +1,6 @@
 # Quiz: CI z GitHub Actions
 
-8 pytań, jedna poprawna odpowiedź. Pytania są w prezentacji (slajdy 14–29): najpierw pytanie, potem ten sam slajd z zaznaczoną odpowiedzią.
+8 pytań, jedna poprawna odpowiedź. Pytania są w prezentacji (slajdy 13–28): najpierw pytanie, potem ten sam slajd z zaznaczoną odpowiedzią.
 
 ## 1. Czym jest Ciągła Integracja (CI)?
 
