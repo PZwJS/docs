@@ -104,7 +104,6 @@ Lokalna gałąź `demo-bug-average` w `ci-workshop-demo` zawiera commit z błęd
 | Brak zakładki Actions albo workflow się nie uruchamia | Repo powstało jako fork, nie z template'u | Utworzyć repo przez **Use this template** |
 | Krok `Lint` zgłasza błędy w `.venv` | Ktoś zacommitował `.venv` albo uruchamia ruff z katalogu głównego | `.venv` jest w `.gitignore`; krok ma działać w `backend` (`working-directory`) |
 | `ruff: command not found` w CI | Krok `Lint` dodany przed `pip install` | Krok `Lint` ma być po instalacji zależności |
-| Po dodaniu macierzy merge wisi na „Expected — waiting” | Checki zmieniły nazwę na `backend (3.12)` itd. | Zaktualizować nazwy checków w rulesecie |
 
 ## Weryfikacja artefaktów (D)
 
@@ -115,30 +114,6 @@ Każdy uczestnik podaje linki do scalonych PR z Zadania 3 i 4. Sprawdzamy w każ
 3. Status **Merged**.
 
 ## Rozwiązania zadań dodatkowych
-
-**Macierz wersji Pythona:**
-
-```yaml
-  backend:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.10", "3.12", "3.13"]
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: backend/requirements.txt
-      - run: pip install -r requirements.txt
-      - run: pytest
-```
-
-W rulesecie trzeba zamienić `backend` na `backend (3.10)`, `backend (3.12)` i `backend (3.13)`.
 
 **Cache npm** jest już w rozwiązaniu wzorcowym: `cache: npm` + `cache-dependency-path`.
 
