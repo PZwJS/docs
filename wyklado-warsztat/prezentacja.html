@@ -661,12 +661,12 @@
 <!-- 13.8a. Quiz -->
 <section class="slide">
   <div class="kicker">Quiz · pytanie 8 / 8</div>
-  <h2>Po dodaniu macierzy wersji merge wisi na „Expected — waiting”. Dlaczego?</h2>
+  <h2>Jak wykonują się joby <code>backend</code> i <code>frontend</code>?</h2>
   <div class="quiz-grid">
-    <div class="card ans"><span class="letter l0">A</span><span class="grow">Awaria GitHuba</span></div>
-    <div class="card ans"><span class="letter l1">B</span><span class="grow">Brak testów w repozytorium</span></div>
-    <div class="card ans"><span class="letter l2">C</span><span class="grow">Zmieniły się nazwy checków, np. <code>backend (3.12)</code></span></div>
-    <div class="card ans"><span class="letter l3">D</span><span class="grow">Za stara wersja Node</span></div>
+    <div class="card ans"><span class="letter l0">A</span><span class="grow">Po kolei, najpierw <code>backend</code></span></div>
+    <div class="card ans"><span class="letter l1">B</span><span class="grow">Równolegle, każdy na osobnej maszynie</span></div>
+    <div class="card ans"><span class="letter l2">C</span><span class="grow">Na jednej maszynie, wspólnie</span></div>
+    <div class="card ans"><span class="letter l3">D</span><span class="grow"><code>frontend</code> rusza tylko, gdy <code>backend</code> przejdzie</span></div>
   </div>
   <aside class="notes">A. Czytamy pytanie. Ktoś się zgłasza albo losujemy osobę.</aside>
 </section>
@@ -674,14 +674,14 @@
 <!-- 13.8b. Quiz -->
 <section class="slide">
   <div class="kicker">Quiz · pytanie 8 / 8 · odpowiedź</div>
-  <h2>Po dodaniu macierzy wersji merge wisi na „Expected — waiting”. Dlaczego?</h2>
+  <h2>Jak wykonują się joby <code>backend</code> i <code>frontend</code>?</h2>
   <div class="quiz-grid">
-    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Awaria GitHuba</span></div>
-    <div class="card ans dim"><span class="letter l1">B</span><span class="grow">Brak testów w repozytorium</span></div>
-    <div class="card ans correct"><span class="letter l2">C</span><span class="grow">Zmieniły się nazwy checków, np. <code>backend (3.12)</code></span><span class="tick">✓</span></div>
-    <div class="card ans dim"><span class="letter l3">D</span><span class="grow">Za stara wersja Node</span></div>
+    <div class="card ans dim"><span class="letter l0">A</span><span class="grow">Po kolei, najpierw <code>backend</code></span></div>
+    <div class="card ans correct"><span class="letter l1">B</span><span class="grow">Równolegle, każdy na osobnej maszynie</span><span class="tick">✓</span></div>
+    <div class="card ans dim"><span class="letter l2">C</span><span class="grow">Na jednej maszynie, wspólnie</span></div>
+    <div class="card ans dim"><span class="letter l3">D</span><span class="grow"><code>frontend</code> rusza tylko, gdy <code>backend</code> przejdzie</span></div>
   </div>
-  <aside class="notes">A. Macierz zmienia nazwy checków na <code>backend (3.10)</code>, <code>backend (3.12)</code> itd. Trzeba je poprawić w rulesecie.</aside>
+  <aside class="notes">A. Joby domyślnie idą równolegle, każdy na świeżym runnerze. Kroki w jobie idą po kolei. Kolejność jobów wymusza dopiero <code>needs:</code>.</aside>
 </section>
 
 <!-- 14. Sprint -->

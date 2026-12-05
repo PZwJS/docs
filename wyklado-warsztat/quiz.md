@@ -51,9 +51,9 @@
 3. Kolejność kroków nie ma znaczenia
 4. Jest szybszy, więc błąd wychodzi wcześniej (fail fast) ✅
 
-## 8. Po dodaniu macierzy wersji merge wisi na „Expected — waiting”. Dlaczego?
+## 8. Jak wykonują się joby backend i frontend?
 
-1. Awaria GitHuba
-2. Brak testów w repozytorium
-3. Zmieniły się nazwy checków, np. backend (3.12) ✅
-4. Za stara wersja Node
+1. Po kolei, najpierw backend
+2. Równolegle, każdy na osobnej maszynie ✅
+3. Na jednej maszynie, wspólnie
+4. frontend rusza tylko, gdy backend przejdzie
