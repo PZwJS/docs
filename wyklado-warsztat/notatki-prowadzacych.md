@@ -15,10 +15,10 @@ Każda osoba mówi w części teoretycznej. Kto mówi, ten sam przełącza slajd
 
 | Osoba | Teoria (11 min) | Zadanie (40 min) | Podsumowanie (9 min) |
 |---|---|---|---|
-| **A** | Slajdy 1–2 (temat, plan, problem) | Facylitacja, stolik 1 | Quiz (slajdy 11–27) |
+| **A** | Slajdy 1–2 (temat, plan, problem) i slajd 9 (instrukcja zadania) | Facylitacja, stolik 1 | Quiz (slajdy 11–27) |
 | **B** | Slajdy 3–4 (CI i bramki jakości) | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 10) |
-| **C** | Slajdy 5–8 (GitHub Actions, YAML, ruleset) | Facylitacja, „lotny” do trudnych przypadków, pomaga przy rulesetach | Slajdy 28–29 (transfer do sprintu) |
-| **D** | Slajd 9 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, facylituje w wolnych chwilach | Zbiera linki do PR, sprawdza artefakty |
+| **C** | Slajdy 5–6 (GitHub Actions, anatomia) | Facylitacja, „lotny” do trudnych przypadków, pomaga przy rulesetach | Slajdy 28–29 (transfer do sprintu) |
+| **D** | Slajdy 7–8 (YAML, ruleset) | **Pilnuje czasu**, ogłasza checkpointy, facylituje w wolnych chwilach | Zbiera linki do PR, sprawdza artefakty |
 
 ## Harmonogram
 
@@ -27,9 +27,9 @@ Każda osoba mówi w części teoretycznej. Kto mówi, ten sam przełącza slajd
 | 0:00–0:01 | Slajd 1: temat, plan, cel (ustnie) | A |
 | 0:01–0:02:30 | Slajd 2: problem, integracja raz w tygodniu | A |
 | 0:02:30–0:05:30 | Slajd 3–4: CI i bramki jakości (lint, typy, testy) | B |
-| 0:05:30–0:08:30 | Slajd 5–7: GitHub Actions, anatomia, YAML | C |
-| 0:08:30–0:09:30 | Slajd 8: ruleset i wymagane checki | C |
-| 0:09:30–0:11 | Slajd 9: zadanie i checkpointy | D |
+| 0:05:30–0:08 | Slajd 5–6: GitHub Actions, anatomia | C |
+| 0:08–0:09:30 | Slajd 7–8: YAML, ruleset i wymagane checki | D |
+| 0:09:30–0:11 | Slajd 9: zadanie i checkpointy | A |
 | 0:11–0:21 | Zadanie 1, job `frontend` | wszyscy |
 | 0:21–0:25 | Zadanie 2, ruleset. D ogłasza start o 0:21 | wszyscy |
 | 0:25–0:37 | Zadanie 3, czerwony PR i naprawa. D ogłasza start o 0:25 | wszyscy |
