@@ -7,35 +7,37 @@ Materiały:
 | Prezentacja | `wyklado-warsztat/prezentacja.html`. Strzałki lub klik zmieniają slajd, `f` włącza pełny ekran, `n` pokazuje notatki prelegenta, `#7` w adresie otwiera slajd 7 |
 | Szablon dla uczestników (publiczny) | <https://github.com/Juhasen/ci-workshop-starter> |
 | Rozwiązanie wzorcowe | gałąź `solution` w prywatnym repo <https://github.com/Juhasen/ci-workshop-demo> (job `frontend`, krok `Lint`, poprawki) |
-| Quiz | slajdy 12–28, ściąga z pytaniami w `wyklado-warsztat/quiz.md` |
+| Quiz | slajdy 11–27, ściąga z pytaniami w `wyklado-warsztat/quiz.md` |
 
 ## Role
 
+Każda osoba mówi w części teoretycznej. Kto mówi, ten sam przełącza slajdy.
+
 | Osoba | Teoria (11 min) | Zadanie (40 min) | Podsumowanie (9 min) |
 |---|---|---|---|
-| **A** | Slajdy 1–5 | Facylitacja, stolik 1 | Quiz (slajdy 12–28) |
-| **B** | Slajdy 6–9 | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 11) |
-| **C** | Slajd 10 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, pomaga przy rulesetach | Slajdy 29–30 (transfer do sprintu) |
-| **D** | Obsługuje laptop, przełącza slajdy | Facylitacja, „lotny” do trudnych przypadków | Zbiera linki do PR, sprawdza artefakty |
+| **Wojtek** | Slajdy 1–2 (temat, plan, problem) i slajd 9 (instrukcja zadania) | Facylitacja, stolik 1 | Quiz (slajdy 11–27) |
+| **Miłosz** | Slajdy 3–4 (CI i bramki jakości) | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 10) |
+| **Krystian** | Slajdy 5–6 (GitHub Actions, anatomia) | Facylitacja, „lotny” do trudnych przypadków, pomaga przy rulesetach | Slajdy 28–29 (transfer do sprintu) |
+| **Mateusz** | Slajdy 7–8 (YAML, ruleset) | **Pilnuje czasu**, ogłasza checkpointy, facylituje w wolnych chwilach | Zbiera linki do PR, sprawdza artefakty |
 
 ## Harmonogram
 
 | Czas | Co | Kto |
 |---|---|---|
-| 0:00–0:01 | Slajd 1–2: temat, plan, cel | A |
-| 0:01–0:02:30 | Slajd 3: problem, integracja raz w tygodniu | A |
-| 0:02:30–0:05:30 | Slajd 4–5: CI i bramki jakości (lint, typy, testy) | A |
-| 0:05:30–0:08:30 | Slajd 6–8: GitHub Actions, anatomia, YAML | B |
-| 0:08:30–0:09:30 | Slajd 9: ruleset i wymagane checki | B |
-| 0:09:30–0:11 | Slajd 10: zadanie i checkpointy | C |
+| 0:00–0:01 | Slajd 1: temat, plan, cel (ustnie) | Wojtek |
+| 0:01–0:02:30 | Slajd 2: problem, integracja raz w tygodniu | Wojtek |
+| 0:02:30–0:05:30 | Slajd 3–4: CI i bramki jakości (lint, typy, testy) | Miłosz |
+| 0:05:30–0:08 | Slajd 5–6: GitHub Actions, anatomia | Krystian |
+| 0:08–0:09:30 | Slajd 7–8: YAML, ruleset i wymagane checki | Mateusz |
+| 0:09:30–0:11 | Slajd 9: zadanie i checkpointy | Wojtek |
 | 0:11–0:21 | Zadanie 1, job `frontend` | wszyscy |
-| 0:21–0:25 | Zadanie 2, ruleset. C ogłasza start o 0:21 | wszyscy |
-| 0:25–0:37 | Zadanie 3, czerwony PR i naprawa. C ogłasza start o 0:25 | wszyscy |
-| 0:37–0:46 | Zadanie 4, linter Ruff. C ogłasza start o 0:37 | wszyscy |
-| 0:46–0:51 | Zadania dodatkowe. C o 0:48: „za 3 min podsumowanie” | wszyscy |
-| 0:51–0:53 | Slajd 11: rozwiązanie wzorcowe | B |
-| 0:53–0:58 | Slajdy 12–28: quiz, 8 pytań, odpowiedzi ustnie | A |
-| 0:58–1:00 | Slajdy 29–30: transfer do sprintu, podziękowanie | C |
+| 0:21–0:25 | Zadanie 2, ruleset. Mateusz ogłasza start o 0:21 | wszyscy |
+| 0:25–0:37 | Zadanie 3, czerwony PR i naprawa. Mateusz ogłasza start o 0:25 | wszyscy |
+| 0:37–0:46 | Zadanie 4, linter Ruff. Mateusz ogłasza start o 0:37 | wszyscy |
+| 0:46–0:51 | Zadania dodatkowe. Mateusz o 0:48: „za 3 min podsumowanie” | wszyscy |
+| 0:51–0:53 | Slajd 10: rozwiązanie wzorcowe | Miłosz |
+| 0:53–0:58 | Slajdy 11–27: quiz, 8 pytań, odpowiedzi ustnie | Wojtek |
+| 0:58–1:00 | Slajdy 28–29: transfer do sprintu, podziękowanie | Krystian |
 
 ### Czy 40 minut to nie za dużo?
 
@@ -47,7 +49,7 @@ Szacunek dla przeciętnego uczestnika:
 - Zadanie 4: 6–9 min. Gałąź, PR, dwa runy CI i dwie poprawki.
 
 Razem 23–35 min. Szybsze osoby mają zadania dodatkowe, więc nikt nie czeka bezczynnie.
-Gdy grupa jest wolna, C o 0:41 ogłasza: „kto nie zaczął Zadania 4, kończy na Zadaniu 3”.
+Gdy grupa jest wolna, Mateusz o 0:41 ogłasza: „kto nie zaczął Zadania 4, kończy na Zadaniu 3”.
 Zadanie 4 jest wtedy opcjonalne, a artefakt minimum to PR z Zadania 3.
 
 ## Najczęstsze problemy uczestników
@@ -64,7 +66,7 @@ Zadanie 4 jest wtedy opcjonalne, a artefakt minimum to PR z Zadania 3.
 | Krok `Lint` zgłasza błędy w `.venv` | Ktoś zacommitował `.venv` albo uruchamia ruff z katalogu głównego | `.venv` jest w `.gitignore`; krok ma działać w `backend` (`working-directory`) |
 | `ruff: command not found` w CI | Krok `Lint` dodany przed `pip install` | Krok `Lint` ma być po instalacji zależności |
 
-## Weryfikacja artefaktów (D)
+## Weryfikacja artefaktów (Mateusz)
 
 Każdy uczestnik podaje linki do scalonych PR z Zadania 3 i 4. Sprawdzamy w każdym PR:
 
