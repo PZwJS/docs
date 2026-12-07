@@ -7,7 +7,7 @@ Materiały:
 | Prezentacja | `wyklado-warsztat/prezentacja.html`. Strzałki lub klik zmieniają slajd, `f` włącza pełny ekran, `n` pokazuje notatki prelegenta, `#7` w adresie otwiera slajd 7 |
 | Szablon dla uczestników (publiczny) | <https://github.com/Juhasen/ci-workshop-starter> |
 | Rozwiązanie wzorcowe | gałąź `solution` w prywatnym repo <https://github.com/Juhasen/ci-workshop-demo> (job `frontend`, krok `Lint`, poprawki) |
-| Quiz | slajdy 12–28, ściąga z pytaniami w `wyklado-warsztat/quiz.md` |
+| Quiz | slajdy 11–27, ściąga z pytaniami w `wyklado-warsztat/quiz.md` |
 
 ## Role
 
@@ -15,29 +15,29 @@ Każda osoba mówi w części teoretycznej. Kto mówi, ten sam przełącza slajd
 
 | Osoba | Teoria (11 min) | Zadanie (40 min) | Podsumowanie (9 min) |
 |---|---|---|---|
-| **A** | Slajdy 1–3 (temat, plan, problem) | Facylitacja, stolik 1 | Quiz (slajdy 12–28) |
-| **B** | Slajdy 4–5 (CI i bramki jakości) | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 11) |
-| **C** | Slajdy 6–9 (GitHub Actions, YAML, ruleset) | Facylitacja, „lotny” do trudnych przypadków, pomaga przy rulesetach | Slajdy 29–30 (transfer do sprintu) |
-| **D** | Slajd 10 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, facylituje w wolnych chwilach | Zbiera linki do PR, sprawdza artefakty |
+| **A** | Slajdy 1–2 (temat, plan, problem) | Facylitacja, stolik 1 | Quiz (slajdy 11–27) |
+| **B** | Slajdy 3–4 (CI i bramki jakości) | Facylitacja, stolik 2 | Rozwiązanie wzorcowe (slajd 10) |
+| **C** | Slajdy 5–8 (GitHub Actions, YAML, ruleset) | Facylitacja, „lotny” do trudnych przypadków, pomaga przy rulesetach | Slajdy 28–29 (transfer do sprintu) |
+| **D** | Slajd 9 (instrukcja zadania) | **Pilnuje czasu**, ogłasza checkpointy, facylituje w wolnych chwilach | Zbiera linki do PR, sprawdza artefakty |
 
 ## Harmonogram
 
 | Czas | Co | Kto |
 |---|---|---|
-| 0:00–0:01 | Slajd 1–2: temat, plan, cel | A |
-| 0:01–0:02:30 | Slajd 3: problem, integracja raz w tygodniu | A |
-| 0:02:30–0:05:30 | Slajd 4–5: CI i bramki jakości (lint, typy, testy) | B |
-| 0:05:30–0:08:30 | Slajd 6–8: GitHub Actions, anatomia, YAML | C |
-| 0:08:30–0:09:30 | Slajd 9: ruleset i wymagane checki | C |
-| 0:09:30–0:11 | Slajd 10: zadanie i checkpointy | D |
+| 0:00–0:01 | Slajd 1: temat, plan, cel (ustnie) | A |
+| 0:01–0:02:30 | Slajd 2: problem, integracja raz w tygodniu | A |
+| 0:02:30–0:05:30 | Slajd 3–4: CI i bramki jakości (lint, typy, testy) | B |
+| 0:05:30–0:08:30 | Slajd 5–7: GitHub Actions, anatomia, YAML | C |
+| 0:08:30–0:09:30 | Slajd 8: ruleset i wymagane checki | C |
+| 0:09:30–0:11 | Slajd 9: zadanie i checkpointy | D |
 | 0:11–0:21 | Zadanie 1, job `frontend` | wszyscy |
 | 0:21–0:25 | Zadanie 2, ruleset. D ogłasza start o 0:21 | wszyscy |
 | 0:25–0:37 | Zadanie 3, czerwony PR i naprawa. D ogłasza start o 0:25 | wszyscy |
 | 0:37–0:46 | Zadanie 4, linter Ruff. D ogłasza start o 0:37 | wszyscy |
 | 0:46–0:51 | Zadania dodatkowe. D o 0:48: „za 3 min podsumowanie” | wszyscy |
-| 0:51–0:53 | Slajd 11: rozwiązanie wzorcowe | B |
-| 0:53–0:58 | Slajdy 12–28: quiz, 8 pytań, odpowiedzi ustnie | A |
-| 0:58–1:00 | Slajdy 29–30: transfer do sprintu, podziękowanie | C |
+| 0:51–0:53 | Slajd 10: rozwiązanie wzorcowe | B |
+| 0:53–0:58 | Slajdy 11–27: quiz, 8 pytań, odpowiedzi ustnie | A |
+| 0:58–1:00 | Slajdy 28–29: transfer do sprintu, podziękowanie | C |
 
 ### Czy 40 minut to nie za dużo?
 
